@@ -579,6 +579,39 @@ const CONFIG = {
     els.forEach((el) => io.observe(el));
   }
 
+  /* ---------- Parallax ----------
+     Each [data-parallax] layer shifts by (viewport centre − section centre) × speed,
+     so it drifts slower than the content around it. data-parallax-rotate adds
+     degrees of turn per pixel scrolled. Measured from the host section, never the
+     moving layer itself. Skipped under reduced motion. */
+  function initParallax() {
+    if (reduce) return;
+    const items = $$('[data-parallax]').map((el) => ({
+      el,
+      host: el.closest('section') || el.parentNode,
+      speed: parseFloat(el.getAttribute('data-parallax')) || 0,
+      rot: parseFloat(el.getAttribute('data-parallax-rotate')) || 0
+    }));
+    if (!items.length) return;
+    let queued = false;
+    function update() {
+      queued = false;
+      const vh = window.innerHeight || 800;
+      items.forEach((it) => {
+        const r = it.host.getBoundingClientRect();
+        if (r.bottom < -vh * 0.5 || r.top > vh * 1.5) return; // far off-screen: leave as is
+        const d = (r.top + r.height / 2) - vh / 2;
+        const y = (-d * it.speed).toFixed(1);
+        const turn = it.rot ? ' rotate(' + (-d * it.rot).toFixed(2) + 'deg)' : '';
+        setStyle(it.el, 'transform', 'translate3d(0,' + y + 'px,0)' + turn);
+      });
+    }
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    update();
+  }
+
   /* ---------- Boot ---------- */
   function start() {
     T0 = performance.now() - (reduce ? 20000 : 0);
@@ -590,6 +623,7 @@ const CONFIG = {
     render();
     setInterval(tick, reduce ? 1000 : 60);
     setTimeout(initReveal, 300);
+    initParallax();
   }
   function showPage() { document.documentElement.classList.remove('cms-wait'); }
   function safeApply(c) { try { applyContent(c); } catch (e) { console.error('Content could not be applied:', e); } }

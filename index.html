@@ -36,6 +36,11 @@
     <circle class="ac-fill" cx="28" cy="28" r="7.5"></circle>
     <circle cx="28" cy="28" r="3" fill="#0B0E12"></circle>
   </symbol>
+  <symbol id="gear-outline" viewBox="0 0 56 56">
+    <polygon points="28.0,9.0 31.1,4.2 34.2,4.8 35.3,10.4 37.5,11.5 42.6,9.0 45.0,11.0 43.1,16.4 44.5,18.5 50.2,18.8 51.2,21.8 46.8,25.5 47.0,28.0 51.8,31.1 51.2,34.2 45.6,35.3 44.5,37.5 47.0,42.6 45.0,45.0 39.6,43.1 37.5,44.5 37.2,50.2 34.2,51.2 30.5,46.8 28.0,47.0 24.9,51.8 21.8,51.2 20.7,45.6 18.5,44.5 13.4,47.0 11.0,45.0 12.9,39.6 11.5,37.5 5.8,37.2 4.8,34.2 9.2,30.5 9.0,28.0 4.2,24.9 4.8,21.8 10.4,20.7 11.5,18.5 9.0,13.4 11.0,11.0 16.4,12.9 18.5,11.5 18.8,5.8 21.8,4.8 25.5,9.2" fill="none" stroke="currentColor" stroke-width=".5" stroke-linejoin="round"></polygon>
+    <circle cx="28" cy="28" r="12" fill="none" stroke="currentColor" stroke-width=".35"></circle>
+    <circle cx="28" cy="28" r="3" fill="none" stroke="currentColor" stroke-width=".35"></circle>
+  </symbol>
 </svg>
 
 <div class="page">
@@ -58,6 +63,12 @@
 
 <!-- ============ HERO ============ -->
 <section id="top" class="hero">
+  <div class="px-layers" aria-hidden="true">
+    <div class="px-grid" data-parallax="0.15"></div>
+    <div class="px-glow px-glow-hero" data-parallax="0.3"></div>
+    <div class="px-gear px-g1" data-parallax="0.45" data-parallax-rotate="0.06"><svg viewBox="0 0 56 56"><use href="#gear-outline"></use></svg></div>
+    <div class="px-gear px-g2" data-parallax="0.25" data-parallax-rotate="-0.1"><svg viewBox="0 0 56 56"><use href="#gear-outline"></use></svg></div>
+  </div>
   <div class="wrap hero-inner">
     <div class="hero-copy">
       <div class="eyebrow"><span class="eyebrow-bar"></span><span data-c="hero.eyebrow">SHOPENGINE LABS · CUSTOM SHOPIFY FEATURES</span></div>
@@ -262,7 +273,8 @@
 </section>
 
 <!-- ============ SHOPIFY-NATIVE ============ -->
-<section id="fit" class="wrap sec-fit" data-reveal>
+<section id="fit" class="wrap sec-fit px-host" data-reveal>
+  <div class="px-layers" aria-hidden="true"><div class="px-gear px-g3" data-parallax="0.2" data-parallax-rotate="0.05"><svg viewBox="0 0 56 56"><use href="#gear-outline"></use></svg></div></div>
   <div class="kt-rev sec-head">
     <div class="sec-title">
       <div class="eyebrow"><span class="eyebrow-bar"></span><span data-c="fit.eyebrow">SHOPIFY-NATIVE</span></div>
@@ -344,7 +356,8 @@
 </section>
 
 <!-- ============ ASSEMBLY LINE ============ -->
-<section id="steps" class="wrap sec-steps" data-reveal>
+<section id="steps" class="wrap sec-steps px-host" data-reveal>
+  <div class="px-layers" aria-hidden="true"><div class="px-glow px-glow-cy" data-parallax="0.25"></div><div class="px-gear px-g4" data-parallax="0.3" data-parallax-rotate="-0.05"><svg viewBox="0 0 56 56"><use href="#gear-outline"></use></svg></div></div>
   <div class="kt-rev sec-title">
     <div class="eyebrow"><span class="eyebrow-bar"></span><span data-c="steps.eyebrow">ASSEMBLY LINE</span></div>
     <h2 class="h2" data-title="steps"><span class="kt-m"><span class="kt-mi">Four</span></span> <span class="kt-m"><span class="kt-mi d1">steps.</span></span> <span class="accent"><span class="kt-m"><span class="kt-mi d2">No</span></span> <span class="kt-m"><span class="kt-mi d3">surprises.</span></span></span></h2>
@@ -378,7 +391,8 @@
 </section>
 
 <!-- ============ CONTACT ============ -->
-<section id="contact" class="wrap sec-contact" data-reveal>
+<section id="contact" class="wrap sec-contact px-host" data-reveal>
+  <div class="px-layers" aria-hidden="true"><div class="px-glow px-glow-cta" data-parallax="0.2"></div></div>
   <div class="kt-rev cta">
     <div aria-hidden="true" class="stripe"></div>
     <span aria-hidden="true" class="rivet r-tl"></span><span aria-hidden="true" class="rivet r-tr"></span><span aria-hidden="true" class="rivet r-bl"></span><span aria-hidden="true" class="rivet r-br"></span>
