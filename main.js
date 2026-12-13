@@ -132,6 +132,13 @@ const CONFIG = {
     $$('[data-cfg-label]').forEach((el) => { el.setAttribute('aria-label', b.name + ' logo'); });
     $$('[data-cfg-href="mailto"]').forEach((el) => { el.href = 'mailto:' + String(b.email).replace(/[\[\]]/g, ''); });
     $$('[data-cfg-href="site"]').forEach((el) => { el.href = 'https://' + String(b.website).replace(/^https?:\/\//, ''); });
+    // Optional booking link (Calendly, Cal.com…): every "Book" button opens it. https only.
+    if (str(b.bookingUrl) && /^https:\/\//i.test(b.bookingUrl.trim())) {
+      $$('[data-book], [data-book-only]').forEach((el) => {
+        el.href = b.bookingUrl.trim(); el.target = '_blank'; el.rel = 'noopener';
+        if (el.hasAttribute('data-book-only')) el.hidden = false;
+      });
+    }
     if (str(b.logo)) {
       // Swap the hex mark (header + footer) for the uploaded logo, and use it as the favicon.
       $$('[data-logo]').forEach((svg) => {
@@ -176,6 +183,41 @@ const CONFIG = {
 
   function renderLists(c) {
     const hero = c.hero || {}, fit = c.fit || {}, parts = c.parts || {}, steps = c.steps || {}, faq = c.faq || {};
+    const stats = c.stats || {}, proof = c.proof || {}, contact = c.contact || {};
+
+    if (Array.isArray(stats.items) && stats.items.length) {
+      const grid = $('factsGrid');
+      grid.textContent = '';
+      stats.items.forEach((f, i) => {
+        const d = stagger(mk('div', 'kt-rev fact spot'), i, 90);
+        d.append(mk('div', 'fact-value', f.value || ''), mk('div', 'fact-label', f.label || ''));
+        grid.appendChild(d);
+      });
+    }
+
+    // Proof stays hidden until there is at least one real quote.
+    const quotes = Array.isArray(proof.items) ? proof.items.filter((q) => q && str(q.quote)) : [];
+    if (quotes.length) {
+      const grid = $('proofGrid');
+      grid.textContent = '';
+      quotes.forEach((q, i) => {
+        const fig = stagger(mk('figure', 'kt-rev proof-card spot'), i, 90);
+        if (str(q.result)) fig.appendChild(mk('div', 'proof-result', q.result));
+        const bq = mk('blockquote', 'proof-quote', q.quote);
+        const cap = mk('figcaption', 'proof-who');
+        cap.append(mk('span', 'proof-name', q.name || ''), mk('span', 'proof-role', [q.role, q.store].filter(str).join(' · ')));
+        fig.append(bq, cap);
+        grid.appendChild(fig);
+      });
+      $('proof').hidden = false;
+    }
+
+    if (Array.isArray(contact.includes)) {
+      const list = $('ctaList');
+      list.textContent = '';
+      contact.includes.filter(str).forEach((t) => list.appendChild(mk('li', null, t)));
+      list.hidden = !list.children.length;
+    }
 
     if (Array.isArray(hero.worksWith)) {
       const box = $('works');
@@ -566,7 +608,11 @@ const CONFIG = {
   /* ---------- Scroll reveals ---------- */
   function initReveal() {
     const els = $$('[data-reveal]');
-    const mark = (el) => el.classList.add('kt-seen');
+    const mark = (el) => {
+      el.classList.add('kt-seen');
+      $$('.eyebrow > span:last-child', el).forEach(scramble);
+      $$('.fact-value', el).forEach(countUp);
+    };
     if (!('IntersectionObserver' in window)) { els.forEach(mark); return; }
     // Same rule as the source: reveal once the section's top is above 86% of the viewport
     // (including sections already scrolled past, e.g. after following an anchor link).
@@ -612,6 +658,119 @@ const CONFIG = {
     update();
   }
 
+  /* ---------- Text effects ---------- */
+  // Mono labels decode from random glyphs into their text, left to right.
+  const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&/<>';
+  function scramble(el) {
+    if (reduce || el._scr) return;
+    el._scr = true;
+    const text = el.textContent, len = text.length, t0 = performance.now(), dur = Math.min(900, 300 + len * 18);
+    el.style.minWidth = el.offsetWidth + 'px';
+    (function frame(now) {
+      const p = Math.min(1, (now - t0) / dur), done = Math.floor(p * len);
+      let out = text.slice(0, done);
+      for (let i = done; i < len; i++) out += text[i] === ' ' || text[i] === '·' ? text[i] : GLYPHS[(Math.random() * GLYPHS.length) | 0];
+      el.textContent = out;
+      if (p < 1) requestAnimationFrame(frame); else { el.textContent = text; el.style.minWidth = ''; }
+    })(t0);
+  }
+  // Numbers inside a value ("3–14 days", "100%") count up from zero.
+  function countUp(el) {
+    if (reduce || el._cnt) return;
+    el._cnt = true;
+    const text = el.textContent, nums = text.match(/\d+(\.\d+)?/g);
+    if (!nums) return;
+    const t0 = performance.now(), dur = 1400;
+    (function frame(now) {
+      const p = ease((now - t0) / dur);
+      let i = 0;
+      el.textContent = text.replace(/\d+(\.\d+)?/g, () => { const n = parseFloat(nums[i++]); return String(Math.round(n * p)); });
+      if (p < 1) requestAnimationFrame(frame); else el.textContent = text;
+    })(t0);
+  }
+
+  /* ---------- Ticker: the part names, scrolling ---------- */
+  function initTicker() {
+    const track = $('ticker');
+    if (!track) return;
+    const names = $$('#partsGrid .part-title').map((n) => n.textContent).filter(Boolean);
+    if (!names.length) { track.parentNode.hidden = true; return; }
+    const run = () => {
+      const g = mk('div', 'ticker-group');
+      names.forEach((n) => { g.appendChild(mk('span', 'ticker-item', n)); g.appendChild(mk('span', 'ticker-sep', '✦')); });
+      return g;
+    };
+    track.textContent = '';
+    track.append(run(), run()); // two copies, animated by -50% for a seamless loop
+  }
+
+  /* ---------- Header, progress bar, mobile menu, footer year ---------- */
+  function initChrome() {
+    const header = document.querySelector('.site-header'), bar = $('scrollBar');
+    const toggle = $('navToggle'), sheet = $('navSheet');
+    const yr = $('year');
+    if (yr) yr.textContent = new Date().getFullYear();
+    let queued = false;
+    function update() {
+      queued = false;
+      const y = window.scrollY || 0, max = document.documentElement.scrollHeight - window.innerHeight;
+      header.classList.toggle('is-scrolled', y > 24);
+      if (bar) setStyle(bar, 'transform', 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0).toFixed(4) + ')');
+    }
+    window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+    if (toggle && sheet) {
+      const setOpen = (on) => {
+        toggle.setAttribute('aria-expanded', String(on));
+        toggle.setAttribute('aria-label', on ? 'Close menu' : 'Open menu');
+        header.classList.toggle('is-open', on);
+        sheet.hidden = !on;
+      };
+      toggle.addEventListener('click', () => setOpen(sheet.hidden));
+      sheet.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheet.hidden) { setOpen(false); toggle.focus(); } });
+      window.addEventListener('resize', () => { if (window.innerWidth > 800 && !sheet.hidden) setOpen(false); });
+    }
+  }
+
+  /* ---------- Pointer: spotlight cards, lit grid, magnetic buttons, tilt ----------
+     Mouse/trackpad only, never under reduced motion. One rAF per frame at most. */
+  function initPointer() {
+    const fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (reduce || !fine) return;
+    const hero = document.querySelector('.hero');
+    let ev = null, queued = false, tilted = null, magnet = null;
+    function frame() {
+      queued = false;
+      const e = ev, x = e.clientX, y = e.clientY;
+      // Spotlight on the card under the pointer
+      const card = e.target.closest && e.target.closest('.spot');
+      if (card) { const r = card.getBoundingClientRect(); card.style.setProperty('--mx', (x - r.left) + 'px'); card.style.setProperty('--my', (y - r.top) + 'px'); }
+      // Hero: brighter grid around the pointer
+      if (hero) { const r = hero.getBoundingClientRect(); if (y < r.bottom) { hero.style.setProperty('--mx', (x - r.left) + 'px'); hero.style.setProperty('--my', (y - r.top) + 'px'); } }
+      // Tilt the demo panel under the pointer (max ~2.5deg)
+      const panel = e.target.closest && e.target.closest('.tilt');
+      if (tilted && tilted !== panel) tilted.style.transform = '';
+      tilted = panel;
+      if (panel) {
+        const r = panel.getBoundingClientRect();
+        const px = (x - r.left) / r.width - 0.5, py = (y - r.top) / r.height - 0.5;
+        panel.style.transform = 'perspective(1400px) rotateX(' + (-py * 2.5).toFixed(2) + 'deg) rotateY(' + (px * 2.5).toFixed(2) + 'deg)';
+      }
+      // Magnetic large buttons
+      const btn = e.target.closest && e.target.closest('.btn-lg');
+      if (magnet && magnet !== btn) magnet.style.transform = '';
+      magnet = btn;
+      if (btn) {
+        const r = btn.getBoundingClientRect();
+        const dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2);
+        btn.style.transform = 'translate(' + (dx * 0.18).toFixed(1) + 'px,' + (dy * 0.28).toFixed(1) + 'px)';
+      }
+    }
+    document.addEventListener('pointermove', (e) => { ev = e; if (!queued) { queued = true; requestAnimationFrame(frame); } }, { passive: true });
+    document.addEventListener('pointerleave', () => { if (tilted) tilted.style.transform = ''; if (magnet) magnet.style.transform = ''; tilted = magnet = null; });
+  }
+
   /* ---------- Boot ---------- */
   function start() {
     T0 = performance.now() - (reduce ? 20000 : 0);
@@ -624,6 +783,10 @@ const CONFIG = {
     setInterval(tick, reduce ? 1000 : 60);
     setTimeout(initReveal, 300);
     initParallax();
+    initTicker();
+    initChrome();
+    initPointer();
+    setTimeout(() => $$('.hero .eyebrow > span:last-child').forEach(scramble), 150);
   }
   function showPage() { document.documentElement.classList.remove('cms-wait'); }
   function safeApply(c) { try { applyContent(c); } catch (e) { console.error('Content could not be applied:', e); } }
