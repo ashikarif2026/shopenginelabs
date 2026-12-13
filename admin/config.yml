@@ -11,7 +11,7 @@ backend:
   name: github
   repo: ashikarif2026/shopengine-site
   branch: main
-  base_url: https://YOUR-PROJECT.vercel.app
+  base_url: https://shopenginelabs.vercel.app
   auth_endpoint: api/auth
 
 media_folder: images/uploads
