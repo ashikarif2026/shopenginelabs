@@ -1,0 +1,239 @@
+# Sveltia CMS configuration (Decap-compatible).
+# Edits content/site.json; each save commits to GitHub and your host redeploys.
+#
+# BEFORE GOING LIVE, replace the two placeholders below:
+#   repo:     your GitHub repo, e.g. yourname/shopengine-site
+#   base_url: your site's Vercel URL (or custom domain). The GitHub login
+#             runs on the same site, in api/auth.js and api/callback.js.
+# See ADMIN-SETUP.md for the full steps.
+
+backend:
+  name: github
+  repo: ashikarif2026/shopengine-site
+  branch: main
+  base_url: https://YOUR-PROJECT.vercel.app
+  auth_endpoint: api/auth
+
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: site
+    label: Website
+    files:
+      - name: landing
+        label: Landing page
+        file: content/site.json
+        format: json
+        fields:
+          # ---------------- Brand ----------------
+          - label: Brand
+            name: brand
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Brand name, name: name, widget: string }
+              - { label: Brand suffix, name: suffix, widget: string, required: false, hint: "Shown lighter after the name, e.g. Labs" }
+              - { label: Logo, name: logo, widget: image, required: false, hint: "Optional. Replaces the hex mark in the header and footer, and the browser-tab icon. Square SVG or PNG works best. Leave empty to keep the hex mark." }
+              - { label: Footer line, name: footerLine, widget: string, required: false }
+              - { label: Footer note (right side), name: footerNote, widget: string, required: false }
+              - { label: Contact email, name: email, widget: string }
+              - { label: Website (without https://), name: website, widget: string }
+
+          # ---------------- Colors ----------------
+          - label: Colors
+            name: theme
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Accent (main), name: accent, widget: color, hint: "Buttons, highlights, gears. Default #FF6A1A" }
+              - { label: Accent 2, name: accent2, widget: color, hint: "Second highlight (section 02, some parts). Default #38D3FF" }
+              - { label: Background, name: background, widget: color, hint: "Default #0B0E12. The page is designed dark; very light backgrounds will reduce contrast." }
+              - { label: Panel / card background, name: panel, widget: color, hint: "Default #0E1217" }
+              - { label: Main text, name: text, widget: color, hint: "Default #ECEFF2" }
+              - { label: Secondary text, name: muted, widget: color, hint: "Paragraphs. Default #A9B2BC" }
+              - { label: Small labels, name: label, widget: color, hint: "Mono captions. Default #87919C" }
+
+          # ---------------- Fonts ----------------
+          - label: Fonts
+            name: fonts
+            widget: object
+            collapsed: true
+            fields:
+              - label: Headings
+                name: heading
+                widget: select
+                default: Archivo
+                options: [Archivo, Space Grotesk, Manrope, Sora, Outfit, Plus Jakarta Sans, Bricolage Grotesque, DM Sans, Montserrat, Poppins, Inter]
+              - label: Body text
+                name: body
+                widget: select
+                default: IBM Plex Sans
+                options: [IBM Plex Sans, Inter, DM Sans, Manrope, Work Sans, Plus Jakarta Sans, Outfit, Poppins]
+              - label: Mono labels
+                name: mono
+                widget: select
+                default: IBM Plex Mono
+                options: [IBM Plex Mono, JetBrains Mono, DM Mono, Space Mono, Fira Code]
+
+          # ---------------- Header ----------------
+          - label: Header menu
+            name: nav
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Link 1 (demo), name: demo, widget: string }
+              - { label: Link 2 (parts), name: parts, widget: string }
+              - { label: Link 3 (steps), name: steps, widget: string }
+              - { label: Button, name: cta, widget: string }
+
+          # ---------------- Hero ----------------
+          - label: Hero
+            name: hero
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Small label above headline, name: eyebrow, widget: string }
+              - { label: Headline (white part), name: titleA, widget: string }
+              - { label: Headline (accent part), name: titleB, widget: string, required: false }
+              - { label: Intro paragraph, name: lead, widget: text }
+              - { label: Main button, name: ctaPrimary, widget: string }
+              - { label: Second button, name: ctaSecondary, widget: string }
+              - { label: '"Works with" label', name: worksWithLabel, widget: string }
+              - label: Works with
+                name: worksWith
+                widget: list
+                field: { label: Name, name: name, widget: string }
+
+          # ---------------- Feature sections ----------------
+          - label: "01 · Bigger orders"
+            name: bigger
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Small label, name: eyebrow, widget: string }
+              - { label: Heading (white part), name: titleA, widget: string }
+              - { label: Heading (accent part), name: titleB, widget: string, required: false }
+              - { label: Paragraph, name: lead, widget: text }
+          - label: "02 · Order sorting"
+            name: sorting
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Small label, name: eyebrow, widget: string }
+              - { label: Heading (white part), name: titleA, widget: string }
+              - { label: Heading (accent part), name: titleB, widget: string, required: false }
+              - { label: Paragraph, name: lead, widget: text }
+          - label: "03 · Fewer apps"
+            name: apps
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Small label, name: eyebrow, widget: string }
+              - { label: Heading (white part), name: titleA, widget: string }
+              - { label: Heading (accent part), name: titleB, widget: string, required: false }
+              - { label: Paragraph, name: lead, widget: text }
+
+          # ---------------- Shopify-native ----------------
+          - label: Built into Shopify
+            name: fit
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Small label, name: eyebrow, widget: string }
+              - { label: Heading (white part), name: titleA, widget: string }
+              - { label: Heading (accent part), name: titleB, widget: string, required: false }
+              - { label: Paragraph, name: lead, widget: text }
+              - label: Cards
+                name: cards
+                widget: list
+                summary: "{{fields.title}}"
+                hint: "Icons follow card order (admin, speed, theme, checkout) and repeat after four."
+                fields:
+                  - { label: Title, name: title, widget: string }
+                  - { label: Text, name: text, widget: text }
+
+          # ---------------- Parts catalog ----------------
+          - label: Parts catalog
+            name: parts
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Small label, name: eyebrow, widget: string }
+              - { label: Heading (white part), name: titleA, widget: string }
+              - { label: Heading (accent part), name: titleB, widget: string, required: false }
+              - { label: Paragraph, name: lead, widget: text }
+              - label: Parts
+                name: items
+                widget: list
+                summary: "{{fields.code}} · {{fields.title}}"
+                fields:
+                  - { label: Code, name: code, widget: string, hint: "e.g. PART SE-01" }
+                  - { label: Category, name: category, widget: string }
+                  - label: Color
+                    name: color
+                    widget: select
+                    default: accent
+                    options: [{ label: Accent, value: accent }, { label: Accent 2, value: accent2 }]
+                  - { label: Title, name: title, widget: string }
+                  - { label: Text, name: text, widget: text }
+                  - { label: Show "Needs Shopify Plus" tag, name: plus, widget: boolean, default: false }
+                  - { label: Ready in, name: time, widget: string, hint: "e.g. 1–2 weeks" }
+              - { label: '"Ready in" label', name: readyLabel, widget: string }
+              - { label: Shopify Plus tag text, name: plusLabel, widget: string }
+              - label: Last card (ask us)
+                name: ask
+                widget: object
+                fields:
+                  - { label: Code, name: code, widget: string }
+                  - { label: Title, name: title, widget: string }
+                  - { label: Text, name: text, widget: text }
+                  - { label: Link text, name: cta, widget: string }
+              - { label: Footnote, name: footnote, widget: text }
+
+          # ---------------- Steps ----------------
+          - label: How it works (steps)
+            name: steps
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Small label, name: eyebrow, widget: string }
+              - { label: Heading (white part), name: titleA, widget: string }
+              - { label: Heading (accent part), name: titleB, widget: string, required: false }
+              - label: Steps
+                name: items
+                widget: list
+                summary: "{{fields.title}}"
+                hint: "Numbered automatically (STEP 01, 02…)."
+                fields:
+                  - { label: Title, name: title, widget: string }
+                  - { label: Text, name: text, widget: text }
+
+          # ---------------- FAQ ----------------
+          - label: FAQ
+            name: faq
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Small label, name: eyebrow, widget: string }
+              - { label: Heading (white part), name: titleA, widget: string }
+              - { label: Heading (accent part), name: titleB, widget: string, required: false }
+              - label: Questions
+                name: items
+                widget: list
+                summary: "{{fields.q}}"
+                fields:
+                  - { label: Question, name: q, widget: string }
+                  - { label: Answer, name: a, widget: text }
+
+          # ---------------- Contact ----------------
+          - label: Contact
+            name: contact
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Small label, name: eyebrow, widget: string }
+              - { label: Heading (white part), name: titleA, widget: string }
+              - { label: Heading (accent part), name: titleB, widget: string, required: false }
+              - { label: Paragraph, name: lead, widget: text }
+              - { label: Email button label, name: emailLabel, widget: string, hint: "The address itself comes from Brand → Contact email" }

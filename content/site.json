@@ -1,0 +1,125 @@
+{
+  "brand": {
+    "name": "ShopEngine",
+    "suffix": "Labs",
+    "logo": "",
+    "footerLine": "Custom Shopify apps",
+    "footerNote": "Built in Bangladesh · Working worldwide",
+    "email": "hello@shopenginelabs.com",
+    "website": "shopenginelabs.com"
+  },
+  "theme": {
+    "accent": "#FF6A1A",
+    "accent2": "#38D3FF",
+    "background": "#0B0E12",
+    "panel": "#0E1217",
+    "text": "#ECEFF2",
+    "muted": "#A9B2BC",
+    "label": "#87919C"
+  },
+  "fonts": {
+    "heading": "Archivo",
+    "body": "IBM Plex Sans",
+    "mono": "IBM Plex Mono"
+  },
+  "nav": {
+    "demo": "See it work",
+    "parts": "What we build",
+    "steps": "How it works",
+    "cta": "Book an audit"
+  },
+  "hero": {
+    "eyebrow": "SHOPENGINE LABS · CUSTOM SHOPIFY FEATURES",
+    "titleA": "Your store runs itself.",
+    "titleB": "You run the business.",
+    "lead": "We build the features your Shopify store is missing. Orders get bigger, busywork disappears, and you can watch it happen below.",
+    "ctaPrimary": "Book a 1-day audit",
+    "ctaSecondary": "See it work",
+    "worksWithLabel": "Works with",
+    "worksWith": ["Shopify", "Shopify Plus", "Klaviyo", "Shopify Flow"]
+  },
+  "bigger": {
+    "eyebrow": "MORE PER ORDER",
+    "titleA": "Bigger orders,",
+    "titleB": "automatically.",
+    "lead": "Bundles and free-gift goals right in the cart. Customers add more because it feels like a deal. Try it on the example store."
+  },
+  "sorting": {
+    "eyebrow": "LESS MANUAL WORK",
+    "titleA": "Orders that",
+    "titleB": "sort themselves.",
+    "lead": "Wholesale buyers get their prices, preorders get flagged, and every order lands with the right team. Nobody copy-pastes anything."
+  },
+  "apps": {
+    "eyebrow": "LOWER APP BILLS",
+    "titleA": "Fewer apps.",
+    "titleB": "Smaller bills.",
+    "lead": "Most stores pay for several apps that overlap. We replace them with one build that does exactly what you need. Press the button to see it."
+  },
+  "fit": {
+    "eyebrow": "SHOPIFY-NATIVE",
+    "titleA": "Built into Shopify.",
+    "titleB": "Not bolted on.",
+    "lead": "Everything we build runs on Shopify itself, so it feels like part of your store, not another tool to manage.",
+    "cards": [
+      { "title": "Lives in your Shopify admin", "text": "Settings and reports sit inside Shopify. No new logins for your team." },
+      { "title": "Keeps your store fast", "text": "Built the way Shopify recommends, so your pages stay quick." },
+      { "title": "Survives theme changes", "text": "Switch or update your theme and your features keep working." },
+      { "title": "Runs in Shopify checkout", "text": "Discounts and bundles show up in the checkout your customers already trust." }
+    ]
+  },
+  "parts": {
+    "eyebrow": "PARTS CATALOG",
+    "titleA": "Pick the part",
+    "titleB": "your store needs.",
+    "lead": "Every part is built for your store. You see the price and timeline before we start.",
+    "items": [
+      { "code": "PART SE-01", "category": "More per order", "color": "accent", "title": "Bundle builder", "text": "Customers pick 3 and save 10%, so every order grows.", "plus": true, "time": "1–2 weeks" },
+      { "code": "PART SE-02", "category": "More per order", "color": "accent", "title": "Free gift at a spend threshold", "text": "Bigger baskets without site-wide discounts.", "plus": true, "time": "3–5 days" },
+      { "code": "PART SE-03", "category": "Less manual work", "color": "accent2", "title": "Wholesale pricing", "text": "Approved buyers see their own prices automatically.", "plus": true, "time": "1–2 weeks" },
+      { "code": "PART SE-04", "category": "Less manual work", "color": "accent2", "title": "Preorders", "text": "Take orders before stock arrives, no spreadsheets.", "plus": false, "time": "1–2 weeks" },
+      { "code": "PART SE-05", "category": "Less manual work", "color": "accent2", "title": "Automatic order sorting", "text": "Orders tag and route themselves to the right team.", "plus": false, "time": "3–5 days" },
+      { "code": "PART SE-06", "category": "Sales from sell-outs", "color": "accent", "title": "Waitlist and back-in-stock", "text": "Sell-outs turn into sales, not lost customers.", "plus": false, "time": "1 week" },
+      { "code": "PART SE-07", "category": "Lower app bills", "color": "accent", "title": "App clean-up", "text": "We replace overlapping apps with one build.", "plus": false, "time": "Audit in 1 day" }
+    ],
+    "readyLabel": "Ready in",
+    "plusLabel": "Needs Shopify Plus*",
+    "ask": {
+      "code": "PART SE-??",
+      "title": "Need something else?",
+      "text": "Tell us the job. We'll tell you honestly if it can be done, and what it takes.",
+      "cta": "Ask in your audit →"
+    },
+    "footnote": "* Shopify only lets checkout discounts built for one store run on Shopify Plus. On other plans, the audit shows you which options fit."
+  },
+  "steps": {
+    "eyebrow": "ASSEMBLY LINE",
+    "titleA": "Four steps.",
+    "titleB": "No surprises.",
+    "items": [
+      { "title": "Audit", "text": "We look at your store and find what costs you time and money. One day." },
+      { "title": "Plan", "text": "You get a clear plan, price and timeline before we start." },
+      { "title": "Build", "text": "We build and test it safely, away from your live store." },
+      { "title": "Launch + care", "text": "We launch it and keep it running." }
+    ]
+  },
+  "faq": {
+    "eyebrow": "QUESTIONS",
+    "titleA": "Before you",
+    "titleB": "ask.",
+    "items": [
+      { "q": "Do I need Shopify Plus?", "a": "Not for most builds. Custom checkout discounts and bundles made just for your store need Shopify Plus. On other plans, the audit shows you which options fit." },
+      { "q": "Will it slow my store down?", "a": "It shouldn't. We build on Shopify's own extension points instead of heavy scripts, and check speed before launch." },
+      { "q": "Who owns the app?", "a": "You do. It's built for your store, and the code is yours." },
+      { "q": "What happens after launch?", "a": "We keep it running with a monthly care plan: updates, fixes and small changes." },
+      { "q": "How long does it take?", "a": "Most builds take 3 days to 2 weeks. You get the exact timeline after the audit." }
+    ]
+  },
+  "contact": {
+    "eyebrow": "GET STARTED",
+    "titleA": "Start with a",
+    "titleB": "1-day audit.",
+    "lead": "Tell us what slows your team down. We'll show you what to fix first, and what it's worth.",
+    "emailLabel": "Email"
+  }
+}
