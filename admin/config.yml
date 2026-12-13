@@ -39,7 +39,6 @@ collections:
               - { label: Footer note (right side), name: footerNote, widget: string, required: false }
               - { label: Contact email, name: email, widget: string }
               - { label: Website (without https://), name: website, widget: string }
-              - { label: Booking link, name: bookingUrl, widget: string, required: false, hint: "Optional. A Calendly / Cal.com link. When set, every 'Book' button opens it instead of scrolling to the contact section." }
 
           # ---------------- Colors ----------------
           - label: Colors
@@ -86,7 +85,6 @@ collections:
               - { label: Link 1 (demo), name: demo, widget: string }
               - { label: Link 2 (parts), name: parts, widget: string }
               - { label: Link 3 (steps), name: steps, widget: string }
-              - { label: Link 4 (FAQ), name: faq, widget: string, required: false }
               - { label: Button, name: cta, widget: string }
 
           # ---------------- Hero ----------------
@@ -106,21 +104,6 @@ collections:
                 name: worksWith
                 widget: list
                 field: { label: Name, name: name, widget: string }
-
-          # ---------------- Facts band ----------------
-          - label: Facts band (under the hero)
-            name: stats
-            widget: object
-            collapsed: true
-            fields:
-              - label: Facts
-                name: items
-                widget: list
-                summary: "{{fields.value}} · {{fields.label}}"
-                hint: "Keep them true. Numbers count up when they scroll into view."
-                fields:
-                  - { label: Big value, name: value, widget: string, hint: "e.g. 1 day, 3–14 days, 100%" }
-                  - { label: Caption, name: label, widget: string }
 
           # ---------------- Feature sections ----------------
           - label: "01 · Bigger orders"
@@ -209,27 +192,6 @@ collections:
               - { label: Footnote, name: footnote, widget: text }
 
           # ---------------- Steps ----------------
-          - label: Proof (quotes from clients)
-            name: proof
-            widget: object
-            collapsed: true
-            hint: "The whole section stays hidden until you add at least one quote. Only add real quotes, with permission."
-            fields:
-              - { label: Small label, name: eyebrow, widget: string }
-              - { label: Heading (white part), name: titleA, widget: string }
-              - { label: Heading (accent part), name: titleB, widget: string, required: false }
-              - label: Quotes
-                name: items
-                widget: list
-                required: false
-                summary: "{{fields.name}} · {{fields.store}}"
-                fields:
-                  - { label: Result (big line), name: result, widget: string, required: false, hint: "e.g. +18% average order value" }
-                  - { label: Quote, name: quote, widget: text }
-                  - { label: Name, name: name, widget: string }
-                  - { label: Role, name: role, widget: string, required: false }
-                  - { label: Store, name: store, widget: string, required: false }
-
           - label: How it works (steps)
             name: steps
             widget: object
@@ -275,17 +237,3 @@ collections:
               - { label: Heading (accent part), name: titleB, widget: string, required: false }
               - { label: Paragraph, name: lead, widget: text }
               - { label: Email button label, name: emailLabel, widget: string, hint: "The address itself comes from Brand → Contact email" }
-              - { label: Booking button label, name: bookLabel, widget: string, required: false, hint: "Shown only when Brand → Booking link is set" }
-              - label: What the audit includes
-                name: includes
-                widget: list
-                required: false
-                field: { label: Item, name: item, widget: string }
-
-          # ---------------- Footer ----------------
-          - label: Footer
-            name: footer
-            widget: object
-            collapsed: true
-            fields:
-              - { label: Line above the email, name: kicker, widget: string }

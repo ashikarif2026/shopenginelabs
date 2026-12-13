@@ -6,8 +6,7 @@
     "footerLine": "Custom Shopify apps",
     "footerNote": "Built in Bangladesh · Working worldwide",
     "email": "hello@shopenginelabs.com",
-    "website": "shopenginelabs.com",
-    "bookingUrl": ""
+    "website": "shopenginelabs.com"
   },
   "theme": {
     "accent": "#29ee1b",
@@ -27,14 +26,13 @@
     "demo": "See it work",
     "parts": "What we build",
     "steps": "How it works",
-    "cta": "Book an audit",
-    "faq": "Questions"
+    "cta": "Book an audit"
   },
   "hero": {
-    "eyebrow": "SHOPIFY DEVELOPMENT STUDIO · CUSTOM FEATURES",
+    "eyebrow": "SHOPENGINE LABS · CUSTOM SHOPIFY FEATURES",
     "titleA": "Your store runs itself.",
     "titleB": "You run the business.",
-    "lead": "We build the custom features your Shopify store is missing: bundles, wholesale pricing, preorders, order routing. Your team stops doing it by hand. The demo below is running live.",
+    "lead": "We build the features your Shopify store is missing. Orders get bigger, busywork disappears, and you can watch it happen below.",
     "ctaPrimary": "Book a 1-day audit",
     "ctaSecondary": "See it work",
     "worksWithLabel": "Works with",
@@ -45,49 +43,29 @@
       "Shopify Flow"
     ]
   },
-  "stats": {
-    "items": [
-      {
-        "value": "1 day",
-        "label": "to audit your store and price every fix"
-      },
-      {
-        "value": "3–14 days",
-        "label": "for a typical build, plan to live"
-      },
-      {
-        "value": "0",
-        "label": "new logins. It all lives in your Shopify admin"
-      },
-      {
-        "value": "100%",
-        "label": "of the code belongs to you"
-      }
-    ]
-  },
   "bigger": {
     "eyebrow": "MORE PER ORDER",
-    "titleA": "People buy more when",
-    "titleB": "it feels like a deal.",
-    "lead": "Bundles and free-gift goals, right in the cart. Add a product to the example store and watch the order grow."
+    "titleA": "Bigger orders,",
+    "titleB": "automatically.",
+    "lead": "Bundles and free-gift goals right in the cart. Customers add more because it feels like a deal. Try it on the example store."
   },
   "sorting": {
     "eyebrow": "LESS MANUAL WORK",
-    "titleA": "Every order lands",
-    "titleB": "with the right team.",
-    "lead": "Wholesale buyers see their prices. Preorders get flagged. Orders route themselves. Nobody copies anything between tabs."
+    "titleA": "Orders that",
+    "titleB": "sort themselves.",
+    "lead": "Wholesale buyers get their prices, preorders get flagged, and every order lands with the right team. Nobody copy-pastes anything."
   },
   "apps": {
     "eyebrow": "LOWER APP BILLS",
-    "titleA": "Six app bills.",
-    "titleB": "One build.",
-    "lead": "Most stores pay for apps that overlap. We replace them with one build that does exactly what you need, and nothing you don’t. Press the button."
+    "titleA": "Fewer apps.",
+    "titleB": "Smaller bills.",
+    "lead": "Most stores pay for several apps that overlap. We replace them with one build that does exactly what you need. Press the button to see it."
   },
   "fit": {
     "eyebrow": "SHOPIFY-NATIVE",
-    "titleA": "It looks like Shopify",
-    "titleB": "because it is Shopify.",
-    "lead": "Everything runs on Shopify’s own building blocks, so your team works where they already work.",
+    "titleA": "Built into Shopify.",
+    "titleB": "Not bolted on.",
+    "lead": "Everything we build runs on Shopify itself, so it feels like part of your store, not another tool to manage.",
     "cards": [
       {
         "title": "Lives in your Shopify admin",
@@ -187,16 +165,10 @@
     },
     "footnote": "* Shopify only lets checkout discounts built for one store run on Shopify Plus. On other plans, the audit shows you which options fit."
   },
-  "proof": {
-    "eyebrow": "FROM STORE OWNERS",
-    "titleA": "In their",
-    "titleB": "words.",
-    "items": []
-  },
   "steps": {
-    "eyebrow": "HOW A BUILD GOES",
-    "titleA": "From audit to launch",
-    "titleB": "in weeks, not months.",
+    "eyebrow": "ASSEMBLY LINE",
+    "titleA": "Four steps.",
+    "titleB": "No surprises.",
     "items": [
       {
         "title": "Audit",
@@ -218,8 +190,8 @@
   },
   "faq": {
     "eyebrow": "QUESTIONS",
-    "titleA": "Straight answers.",
-    "titleB": "",
+    "titleA": "Before you",
+    "titleB": "ask.",
     "items": [
       {
         "q": "Do I need Shopify Plus?",
@@ -248,15 +220,6 @@
     "titleA": "Start with a",
     "titleB": "1-day audit.",
     "lead": "Tell us what slows your team down. We'll show you what to fix first, and what it's worth.",
-    "emailLabel": "Email",
-    "includes": [
-      "What’s costing you time and money, ranked",
-      "What each fix is worth to your store",
-      "A clear plan, price and timeline before any build starts"
-    ],
-    "bookLabel": "Book a call"
-  },
-  "footer": {
-    "kicker": "Got a store that should run itself?"
+    "emailLabel": "Email"
   }
 }
