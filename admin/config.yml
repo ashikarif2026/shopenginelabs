@@ -9,7 +9,7 @@
 
 backend:
   name: github
-  repo: ashikarif2026/shopengine-site
+  repo: ashikarif2026/shopenginelabs
   branch: main
   base_url: https://shopenginelabs.vercel.app
   auth_endpoint: api/auth
