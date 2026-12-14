@@ -18,15 +18,15 @@ const CONFIG = {
     website: 'shopenginelabs.com'
   },
   theme: {
-    accent: '#FF6A1A',
-    accent2: '#38D3FF',
-    background: '#0B0E12',
-    panel: '#0E1217',
-    text: '#ECEFF2',
-    muted: '#A9B2BC',
-    label: '#87919C'
+    accent: '#16803C',
+    accent2: '#0B6FA4',
+    background: '#EEEDE7',
+    panel: '#FFFFFF',
+    text: '#0D1210',
+    muted: '#39413C',
+    label: '#5E6862'
   },
-  fonts: { heading: 'Archivo', body: 'IBM Plex Sans', mono: 'IBM Plex Mono' },
+  fonts: { heading: 'Schibsted Grotesk', body: 'Hanken Grotesk', mono: 'JetBrains Mono' },
   contentUrl: 'content/site.json'
 };
 
@@ -104,9 +104,9 @@ const CONFIG = {
   // Weights each selectable Google font actually has (requesting a missing weight fails the whole request).
   const FONT_WEIGHTS = {
     'IBM Plex Sans': '400;500;600;700', 'Space Grotesk': '400;500;600;700', 'Fira Code': '400;500;600;700',
-    'IBM Plex Mono': '400;500', 'DM Mono': '400;500', 'Space Mono': '400;700'
+    'IBM Plex Mono': '400;500', 'DM Mono': '400;500', 'Space Mono': '400;700', 'JetBrains Mono': '400;500'
   };
-  const PRELOADED_FONTS = ['Archivo', 'IBM Plex Sans', 'IBM Plex Mono', 'Inter'];
+  const PRELOADED_FONTS = ['Schibsted Grotesk', 'Hanken Grotesk', 'JetBrains Mono', 'Inter'];
   function applyFonts(fonts) {
     const f = Object.assign({}, CONFIG.fonts, fonts);
     ['heading', 'body', 'mono'].forEach((k) => { if (!str(f[k])) f[k] = CONFIG.fonts[k]; });
@@ -155,8 +155,8 @@ const CONFIG = {
       String(text || '').trim().split(/\s+/).filter(Boolean).forEach((w) => {
         if (parent.childNodes.length) parent.appendChild(document.createTextNode(' '));
         const m = mk('span', 'kt-m'), mi = mk('span', 'kt-mi', w);
-        if (isH1) mi.style.animationDelay = (150 + 55 * n) + 'ms';
-        else mi.style.transitionDelay = (55 * n) + 'ms';
+        if (isH1) mi.style.animationDelay = (80 + 30 * n) + 'ms';
+        else mi.style.transitionDelay = (30 * n) + 'ms';
         n++;
         m.appendChild(mi);
         parent.appendChild(m);
@@ -171,7 +171,6 @@ const CONFIG = {
     }
   }
 
-  const pad2 = (i) => (i < 10 ? '0' : '') + i;
   const stagger = (el, i, step) => { el.style.transitionDelay = (i * step) + 'ms'; return el; };
 
   function renderLists(c) {
@@ -189,7 +188,7 @@ const CONFIG = {
       const icons = $$('.fit-card svg', grid).map((s) => s.outerHTML); // reuse the four built-in icons
       grid.textContent = '';
       fit.cards.forEach((card, i) => {
-        const d = stagger(mk('div', 'kt-rev fit-card'), i, 80);
+        const d = stagger(mk('div', 'kt-rev fit-card'), i, 40);
         if (icons.length) d.insertAdjacentHTML('beforeend', icons[i % icons.length]);
         d.append(mk('div', 'card-title', card.title || ''), mk('div', 'card-text', card.text || ''));
         grid.appendChild(d);
@@ -197,27 +196,32 @@ const CONFIG = {
     }
 
     if (Array.isArray(parts.items)) {
+      // Catalog table: one row per part.
       const grid = $('partsGrid');
       const ready = str(parts.readyLabel) ? parts.readyLabel : 'Ready in';
       const plus = str(parts.plusLabel) ? parts.plusLabel : 'Needs Shopify Plus*';
+      const cell = (tag, cls, text, role) => { const e = mk(tag, cls, text); e.setAttribute('role', role || 'cell'); return e; };
+      const name = (title, cat) => { const n = cell('span', 'pt-name'); n.appendChild(mk('span', 'part-title', title || '')); if (str(cat)) n.appendChild(mk('span', 'pt-cat', cat)); return n; };
       grid.textContent = '';
+      const head = mk('div', 'pt-row pt-head');
+      head.setAttribute('role', 'row');
+      head.append(cell('span', null, 'Part no.', 'columnheader'), cell('span', null, 'Part', 'columnheader'),
+        cell('span', null, 'What it does', 'columnheader'), cell('span', null, 'Plan', 'columnheader'), cell('span', 'pt-time', ready, 'columnheader'));
+      grid.appendChild(head);
       parts.items.forEach((p, i) => {
-        const d = stagger(mk('div', 'kt-rev kt-part part' + (p.color === 'accent2' ? ' tone-cy' : '')), i, 60);
-        const meta = mk('div', 'part-meta');
-        meta.append(mk('span', 'part-id', p.code || ''), mk('span', 'part-cat', p.category || ''));
-        d.append(meta, mk('div', 'part-title', p.title || ''), mk('div', 'card-text', p.text || ''));
-        if (p.plus) d.appendChild(mk('span', 'part-flag', plus));
-        const foot = mk('div', 'part-foot');
-        foot.append(mk('span', null, ready), mk('span', 'part-time', p.time || ''));
-        d.appendChild(foot);
+        const d = stagger(mk('div', 'kt-rev kt-part pt-row' + (p.color === 'accent2' ? ' tone-cy' : '')), i, 25);
+        d.setAttribute('role', 'row');
+        d.append(cell('span', 'pt-id', p.code || ''), name(p.title, p.category), cell('span', 'card-text', p.text || ''),
+          cell('span', 'pt-plan' + (p.plus ? ' is-plus' : ''), p.plus ? plus : 'Any plan'), cell('span', 'pt-time', p.time || ''));
         grid.appendChild(d);
       });
       const ask = parts.ask;
       if (ask && (str(ask.title) || str(ask.text))) {
-        const a = stagger(mk('a', 'kt-rev kt-part part-ask'), parts.items.length, 60);
+        const a = stagger(mk('a', 'kt-rev kt-part pt-row pt-ask'), parts.items.length, 25);
         a.href = '#contact';
-        a.append(mk('div', 'part-ask-id', ask.code || ''), mk('div', 'part-title', ask.title || ''),
-          mk('div', 'card-text', ask.text || ''), mk('div', 'part-cta', ask.cta || ''));
+        a.setAttribute('role', 'row');
+        a.append(cell('span', 'pt-id', ask.code || ''), name(ask.title), cell('span', 'card-text', ask.text || ''),
+          cell('span', null, ''), cell('span', 'pt-time', ask.cta || ''));
         grid.appendChild(a);
       }
     }
@@ -226,10 +230,10 @@ const CONFIG = {
       const grid = $('stepsGrid');
       grid.textContent = '';
       steps.items.forEach((s, i) => {
-        const d = stagger(mk('div', 'kt-rev step'), i, 100);
+        const d = stagger(mk('div', 'kt-rev step'), i, 50);
         const mark = mk('span', 'step-mark');
         mark.setAttribute('aria-hidden', 'true');
-        d.append(mark, mk('div', 'step-num', 'STEP ' + pad2(i + 1)), mk('div', 'step-title', s.title || ''), mk('div', 'card-text', s.text || ''));
+        d.append(mark, mk('div', 'step-num', 'Step ' + (i + 1)), mk('div', 'step-title', s.title || ''), mk('div', 'card-text', s.text || ''));
         grid.appendChild(d);
       });
     }
@@ -369,7 +373,7 @@ const CONFIG = {
         const a = b.r + i * 0.9, d = 20 + f * 40;
         out.push({
           w: Math.round(8 + (1 - f) * 14) + 'px',
-          c: i % 3 === 0 ? '#FFF1DC' : (i % 3 === 1 ? '#FFB36B' : 'var(--ac)'),
+          c: i % 3 === 0 ? 'var(--fg)' : (i % 3 === 1 ? 'var(--acl)' : 'var(--ac)'),
           op: (1 - f).toFixed(2),
           tf: 'rotate(' + (a * 57.3).toFixed(0) + 'deg) translateX(' + d.toFixed(1) + 'px)'
         });
@@ -398,7 +402,7 @@ const CONFIG = {
   }
 
   /* ---------- Render ---------- */
-  const LINE = 'rgba(180,192,204,.16)';
+  const LINE = 'var(--line)';
 
   function render() {
     const now = st.now;
@@ -424,10 +428,10 @@ const CONFIG = {
     setText(E.saved, handled * 2);
     setStyle(E.kpi1, 'border-color', hot ? 'var(--ac)' : LINE);
     setStyle(E.kpi1, 'background', hot ? 'rgba(var(--acr),.18)' : 'transparent');
-    setStyle(E.k1Label, 'color', hot ? 'var(--acl)' : 'var(--mu2)');
+    setStyle(E.k1Label, 'color', hot ? 'var(--ac)' : 'var(--mu2)');
     setText(E.k1sub, hot ? '+1 · your test order' : 'orders, this demo');
     setStyle(E.kpi2, 'border-color', hot ? 'rgba(var(--cyr),.6)' : LINE);
-    setStyle(E.k2Label, 'color', hot ? 'var(--cyl)' : 'var(--mu2)');
+    setStyle(E.k2Label, 'color', hot ? 'var(--cy)' : 'var(--mu2)');
     setText(E.k2sub, hot ? 'Still 0 · no one touched it' : 'orders, this demo');
 
     /* Activity feed */
@@ -579,31 +583,22 @@ const CONFIG = {
     els.forEach((el) => io.observe(el));
   }
 
-  /* ---------- Parallax ----------
-     Each [data-parallax] layer shifts by (viewport centre − section centre) × speed,
-     so it drifts slower than the content around it. data-parallax-rotate adds
-     degrees of turn per pixel scrolled. Measured from the host section, never the
-     moving layer itself. Skipped under reduced motion. */
-  function initParallax() {
+  /* ---------- Depth ----------
+     The slab behind each demo (a CSS pseudo-element) drifts against the
+     scroll by a few pixels, read from --py. Off under reduced motion. */
+  function initDepth() {
     if (reduce) return;
-    const items = $$('[data-parallax]').map((el) => ({
-      el,
-      host: el.closest('section') || el.parentNode,
-      speed: parseFloat(el.getAttribute('data-parallax')) || 0,
-      rot: parseFloat(el.getAttribute('data-parallax-rotate')) || 0
-    }));
-    if (!items.length) return;
+    const els = $$('#demo, .kt-mock');
     let queued = false;
     function update() {
       queued = false;
       const vh = window.innerHeight || 800;
-      items.forEach((it) => {
-        const r = it.host.getBoundingClientRect();
-        if (r.bottom < -vh * 0.5 || r.top > vh * 1.5) return; // far off-screen: leave as is
+      els.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
         const d = (r.top + r.height / 2) - vh / 2;
-        const y = (-d * it.speed).toFixed(1);
-        const turn = it.rot ? ' rotate(' + (-d * it.rot).toFixed(2) + 'deg)' : '';
-        setStyle(it.el, 'transform', 'translate3d(0,' + y + 'px,0)' + turn);
+        const lim = el.id === 'demo' ? 8 : 16; // keep each layer tucked behind its demo
+        setStyle(el, '--py', Math.max(-lim, Math.min(lim, d * 0.05)).toFixed(1) + 'px');
       });
     }
     const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
@@ -614,6 +609,12 @@ const CONFIG = {
 
   /* ---------- Boot ---------- */
   function start() {
+    const yr = $('year'); if (yr) yr.textContent = new Date().getFullYear();
+    // Header gains a hairline and soft shadow once the page scrolls under it.
+    const hdr = document.querySelector('.site-header');
+    const stuck = () => hdr.classList.toggle('is-stuck', window.scrollY > 8);
+    window.addEventListener('scroll', stuck, { passive: true });
+    stuck();
     T0 = performance.now() - (reduce ? 20000 : 0);
     cacheDom();
     bindEvents();
@@ -622,8 +623,8 @@ const CONFIG = {
     st.now = nowS(); // ~0 normally; ~20s under reduced motion so the final state shows at once
     render();
     setInterval(tick, reduce ? 1000 : 60);
-    setTimeout(initReveal, 300);
-    initParallax();
+    setTimeout(initReveal, 120);
+    initDepth();
   }
   function showPage() { document.documentElement.classList.remove('cms-wait'); }
   function safeApply(c) { try { applyContent(c); } catch (e) { console.error('Content could not be applied:', e); } }
