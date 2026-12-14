@@ -607,6 +607,82 @@ const CONFIG = {
     update();
   }
 
+  /* ---------- Cursor tilt ----------
+     Once the hero demo's entrance animation settles, it leans toward the
+     pointer in 3D and its two stacked card layers drift at their own rate,
+     like a short stack of cards catching the light. Fine-pointer only. */
+  function initTilt() {
+    if (reduce || !window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
+    const demo = $('demo'), hero = document.querySelector('.hero');
+    if (!demo || !hero) return;
+    const clamp = (v, lim) => Math.max(-lim, Math.min(lim, v));
+    let raf = null, rx = 0, ry = 0, mx = 0, my = 0;
+    function apply() {
+      raf = null;
+      setStyle(demo, '--rx', rx.toFixed(2) + 'deg');
+      setStyle(demo, '--ry', ry.toFixed(2) + 'deg');
+      setStyle(demo, '--mx', mx.toFixed(1) + 'px');
+      setStyle(demo, '--my', my.toFixed(1) + 'px');
+    }
+    function queue() { if (!raf) raf = requestAnimationFrame(apply); }
+    function onMove(e) {
+      const r = demo.getBoundingClientRect();
+      const px = clamp((e.clientX - (r.left + r.width / 2)) / (r.width / 2), 1);
+      const py = clamp((e.clientY - (r.top + r.height / 2)) / (r.height / 2), 1);
+      demo.classList.add('is-active');
+      ry = px * 6;    // turn toward the cursor
+      rx = py * -5;
+      mx = px * 10;   // stacked cards drift a little further than the tilt
+      my = py * 8;
+      queue();
+    }
+    function onLeave() {
+      demo.classList.remove('is-active');
+      rx = ry = mx = my = 0;
+      queue();
+    }
+    hero.addEventListener('pointermove', onMove);
+    hero.addEventListener('pointerleave', onLeave);
+  }
+
+  // Same idea as initTilt, but self-contained per card: smaller angles, and
+  // side-to-side (--ry) kept noticeably quieter than the up/down tilt.
+  function bindCardTilt(el, maxRX, maxRY, lift) {
+    const clamp = (v, lim) => Math.max(-lim, Math.min(lim, v));
+    let raf = null, rx = 0, ry = 0, ty = 0;
+    function apply() {
+      raf = null;
+      setStyle(el, '--rx', rx.toFixed(2) + 'deg');
+      setStyle(el, '--ry', ry.toFixed(2) + 'deg');
+      setStyle(el, '--ty', ty.toFixed(1) + 'px');
+    }
+    function queue() { if (!raf) raf = requestAnimationFrame(apply); }
+    function onMove(e) {
+      const r = el.getBoundingClientRect();
+      const px = clamp((e.clientX - (r.left + r.width / 2)) / (r.width / 2), 1);
+      const py = clamp((e.clientY - (r.top + r.height / 2)) / (r.height / 2), 1);
+      el.classList.add('is-active');
+      ry = px * maxRY;
+      rx = py * -maxRX;
+      ty = -lift;
+      queue();
+    }
+    function onLeave() {
+      el.classList.remove('is-active');
+      rx = ry = ty = 0;
+      queue();
+    }
+    el.addEventListener('pointermove', onMove);
+    el.addEventListener('pointerleave', onLeave);
+  }
+
+  function initCardTilts() {
+    if (reduce || !window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
+    $$('.fit-card').forEach((el) => bindCardTilt(el, 3, 1.8, 3));
+    $$('.kt-faq').forEach((el) => bindCardTilt(el, 2.5, 1.4, 2));
+    $$('.kt-mock .panel').forEach((el) => bindCardTilt(el, 4, 2, 4));
+  }
+
   /* ---------- Boot ---------- */
   function start() {
     const yr = $('year'); if (yr) yr.textContent = new Date().getFullYear();
@@ -625,6 +701,8 @@ const CONFIG = {
     setInterval(tick, reduce ? 1000 : 60);
     setTimeout(initReveal, 120);
     initDepth();
+    initTilt();
+    initCardTilts();
   }
   function showPage() { document.documentElement.classList.remove('cms-wait'); }
   function safeApply(c) { try { applyContent(c); } catch (e) { console.error('Content could not be applied:', e); } }
