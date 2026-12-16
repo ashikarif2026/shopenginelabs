@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ShopEngine Labs · Custom Shopify features that run your store</title>
 <meta name="description" content="ShopEngine Labs builds the custom features your Shopify store is missing: bundles, free-gift goals, wholesale pricing, preorders, automatic order sorting and app clean-ups. Start with a 1-day audit.">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#F6F3EC">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ShopEngine Labs">
 <meta property="og:title" content="ShopEngine Labs · Your store runs itself. You run the business.">
@@ -22,24 +22,33 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script>if(location.protocol!=="file:"){document.documentElement.classList.add("cms-wait");setTimeout(function(){document.documentElement.classList.remove("cms-wait")},2500)}</script>
+<script>/* Intro plays once per browser session, never under reduced motion. */try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("se-intro")){document.documentElement.classList.add("has-intro");sessionStorage.setItem("se-intro","1")}}catch(e){}</script>
 <script src="main.js" defer></script>
 </head>
 <body>
 
+<!-- Intro: the wordmark writes itself, then the page arrives (main.js decides whether it plays) -->
+<div id="intro" aria-hidden="true"><div class="intro-mark"><svg viewBox="0 0 48 48"><polygon points="24,4 41.3,14 41.3,34 24,44 6.7,34 6.7,14" class="fg-stroke" fill="none" stroke-width="4"></polygon><circle class="ac-stroke" cx="24" cy="24" r="7.5" fill="none" stroke-width="4"></circle></svg><span class="intro-word" data-cfg="brand">ShopEngine</span></div></div>
+
 <svg class="sprite" aria-hidden="true" focusable="false">
   <symbol id="gear-shape" viewBox="0 0 56 56">
-    <polygon points="28.0,9.0 31.1,4.2 34.2,4.8 35.3,10.4 37.5,11.5 42.6,9.0 45.0,11.0 43.1,16.4 44.5,18.5 50.2,18.8 51.2,21.8 46.8,25.5 47.0,28.0 51.8,31.1 51.2,34.2 45.6,35.3 44.5,37.5 47.0,42.6 45.0,45.0 39.6,43.1 37.5,44.5 37.2,50.2 34.2,51.2 30.5,46.8 28.0,47.0 24.9,51.8 21.8,51.2 20.7,45.6 18.5,44.5 13.4,47.0 11.0,45.0 12.9,39.6 11.5,37.5 5.8,37.2 4.8,34.2 9.2,30.5 9.0,28.0 4.2,24.9 4.8,21.8 10.4,20.7 11.5,18.5 9.0,13.4 11.0,11.0 16.4,12.9 18.5,11.5 18.8,5.8 21.8,4.8 25.5,9.2" fill="#2B3036" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"></polygon>
-    <circle cx="28" cy="28" r="12" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1"></circle>
+    <polygon points="28.0,9.0 31.1,4.2 34.2,4.8 35.3,10.4 37.5,11.5 42.6,9.0 45.0,11.0 43.1,16.4 44.5,18.5 50.2,18.8 51.2,21.8 46.8,25.5 47.0,28.0 51.8,31.1 51.2,34.2 45.6,35.3 44.5,37.5 47.0,42.6 45.0,45.0 39.6,43.1 37.5,44.5 37.2,50.2 34.2,51.2 30.5,46.8 28.0,47.0 24.9,51.8 21.8,51.2 20.7,45.6 18.5,44.5 13.4,47.0 11.0,45.0 12.9,39.6 11.5,37.5 5.8,37.2 4.8,34.2 9.2,30.5 9.0,28.0 4.2,24.9 4.8,21.8 10.4,20.7 11.5,18.5 9.0,13.4 11.0,11.0 16.4,12.9 18.5,11.5 18.8,5.8 21.8,4.8 25.5,9.2" fill="#FFFFFF" stroke="#141414" stroke-width="2" stroke-linejoin="round"></polygon>
+    <circle cx="28" cy="28" r="12" fill="none" stroke="rgba(20,20,20,.3)" stroke-width="1"></circle>
     <circle class="ac-fill" cx="28" cy="28" r="7.5"></circle>
     <circle cx="28" cy="28" r="3" fill="#FFFFFF"></circle>
   </symbol>
   <symbol id="gear-outline" viewBox="0 0 56 56">
-    <polygon points="28.0,9.0 31.1,4.2 34.2,4.8 35.3,10.4 37.5,11.5 42.6,9.0 45.0,11.0 43.1,16.4 44.5,18.5 50.2,18.8 51.2,21.8 46.8,25.5 47.0,28.0 51.8,31.1 51.2,34.2 45.6,35.3 44.5,37.5 47.0,42.6 45.0,45.0 39.6,43.1 37.5,44.5 37.2,50.2 34.2,51.2 30.5,46.8 28.0,47.0 24.9,51.8 21.8,51.2 20.7,45.6 18.5,44.5 13.4,47.0 11.0,45.0 12.9,39.6 11.5,37.5 5.8,37.2 4.8,34.2 9.2,30.5 9.0,28.0 4.2,24.9 4.8,21.8 10.4,20.7 11.5,18.5 9.0,13.4 11.0,11.0 16.4,12.9 18.5,11.5 18.8,5.8 21.8,4.8 25.5,9.2" fill="none" stroke="currentColor" stroke-width=".5" stroke-linejoin="round"></polygon>
-    <circle cx="28" cy="28" r="12" fill="none" stroke="currentColor" stroke-width=".35"></circle>
-    <circle cx="28" cy="28" r="3" fill="none" stroke="currentColor" stroke-width=".35"></circle>
+    <polygon points="28.0,9.0 31.1,4.2 34.2,4.8 35.3,10.4 37.5,11.5 42.6,9.0 45.0,11.0 43.1,16.4 44.5,18.5 50.2,18.8 51.2,21.8 46.8,25.5 47.0,28.0 51.8,31.1 51.2,34.2 45.6,35.3 44.5,37.5 47.0,42.6 45.0,45.0 39.6,43.1 37.5,44.5 37.2,50.2 34.2,51.2 30.5,46.8 28.0,47.0 24.9,51.8 21.8,51.2 20.7,45.6 18.5,44.5 13.4,47.0 11.0,45.0 12.9,39.6 11.5,37.5 5.8,37.2 4.8,34.2 9.2,30.5 9.0,28.0 4.2,24.9 4.8,21.8 10.4,20.7 11.5,18.5 9.0,13.4 11.0,11.0 16.4,12.9 18.5,11.5 18.8,5.8 21.8,4.8 25.5,9.2" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"></polygon>
+    <circle cx="28" cy="28" r="12" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"></circle>
+    <circle cx="28" cy="28" r="3" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"></circle>
+  </symbol>
+  <symbol id="gear-solid" viewBox="0 0 56 56">
+    <polygon points="28.0,9.0 31.1,4.2 34.2,4.8 35.3,10.4 37.5,11.5 42.6,9.0 45.0,11.0 43.1,16.4 44.5,18.5 50.2,18.8 51.2,21.8 46.8,25.5 47.0,28.0 51.8,31.1 51.2,34.2 45.6,35.3 44.5,37.5 47.0,42.6 45.0,45.0 39.6,43.1 37.5,44.5 37.2,50.2 34.2,51.2 30.5,46.8 28.0,47.0 24.9,51.8 21.8,51.2 20.7,45.6 18.5,44.5 13.4,47.0 11.0,45.0 12.9,39.6 11.5,37.5 5.8,37.2 4.8,34.2 9.2,30.5 9.0,28.0 4.2,24.9 4.8,21.8 10.4,20.7 11.5,18.5 9.0,13.4 11.0,11.0 16.4,12.9 18.5,11.5 18.8,5.8 21.8,4.8 25.5,9.2" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"></polygon>
+    <circle cx="28" cy="28" r="11" fill="#FFFFFF" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke"></circle>
+    <circle cx="28" cy="28" r="4" fill="#141414"></circle>
   </symbol>
 </svg>
 
@@ -49,7 +58,7 @@
 <header class="site-header">
   <div class="wrap header-inner">
     <a href="#top" class="brand">
-      <svg class="logo" data-logo="26" width="26" height="26" viewBox="0 0 48 48" role="img" aria-label="ShopEngine logo" data-cfg-label><polygon points="24,4 41.3,14 41.3,34 24,44 6.7,34 6.7,14" fill="none" stroke="#0F1114" stroke-width="4"></polygon><circle class="ac-stroke" cx="24" cy="24" r="7.5" fill="none" stroke-width="4"></circle></svg>
+      <svg class="logo" data-logo="26" width="26" height="26" viewBox="0 0 48 48" role="img" aria-label="ShopEngine logo" data-cfg-label><polygon points="24,4 41.3,14 41.3,34 24,44 6.7,34 6.7,14" class="fg-stroke" fill="none" stroke-width="4"></polygon><circle class="ac-stroke" cx="24" cy="24" r="7.5" fill="none" stroke-width="4"></circle></svg>
       <span class="brand-name"><span data-cfg="brand">ShopEngine</span><span class="brand-suf"> <span data-cfg="suf">Labs</span></span></span>
     </a>
     <nav class="nav">
@@ -63,9 +72,10 @@
 
 <!-- ============ HERO ============ -->
 <section id="top" class="hero">
+  <div class="gears" aria-hidden="true"><svg class="bg-gear g1" data-dir="1" data-off="0" viewBox="0 0 56 56"><use href="#gear-outline"></use></svg><div class="gear3d g2"><svg class="bg-gear" data-dir="-2" data-off="15" viewBox="0 0 56 56"><use href="#gear-solid"></use></svg></div></div>
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <h1 class="h1" data-title="hero"><span class="kt-m"><span class="kt-mi">Your</span></span> <span class="kt-m"><span class="kt-mi">store</span></span> <span class="kt-m"><span class="kt-mi">runs</span></span> <span class="kt-m"><span class="kt-mi">itself.</span></span> <span class="accent"><span class="kt-m"><span class="kt-mi">You</span></span> <span class="kt-m"><span class="kt-mi">run</span></span> <span class="kt-m"><span class="kt-mi">the</span></span> <span class="kt-m"><span class="kt-mi">business.</span></span></span></h1>
+      <h1 class="h1 kinetic" data-title="hero"><span class="kt-m"><span class="kt-mi">Your</span></span> <span class="kt-m"><span class="kt-mi">store</span></span> <span class="kt-m"><span class="kt-mi">runs</span></span> <span class="kt-m"><span class="kt-mi">itself.</span></span> <span class="accent"><span class="kt-m"><span class="kt-mi">You</span></span> <span class="kt-m"><span class="kt-mi">run</span></span> <span class="kt-m"><span class="kt-mi">the</span></span> <span class="kt-m"><span class="kt-mi">business.</span></span></span></h1>
       <div class="hero-row">
         <p class="lead hero-lead" data-c="hero.lead">We build the features your Shopify store is missing. Orders get bigger, busywork disappears, and you can watch it happen below.</p>
         <div class="btn-row">
@@ -75,7 +85,7 @@
       </div>
     </div>
 
-    <div id="demo" class="kt-boot kt-tilt">
+    <div id="demo" class="kt-boot">
       <div class="panel">
         <div class="panel-bar">
           <div class="panel-bar-l"><span class="live-tag">LIVE DEMO</span><span class="panel-name">store autopilot</span></div>
@@ -112,11 +122,28 @@
   </div>
 </section>
 
+<!-- ============ STORY (pinned: icons merge, the sentence lights up as you scroll) ============ -->
+<section id="story" class="story" aria-label="What we build">
+  <div class="story-pin">
+    <div class="story-icons" aria-hidden="true">
+      <span class="si si1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg></span>
+      <span class="si si2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M4 12h7M4 18h10"/><path d="M15 10l3 2-3 2M18 12h3"/></svg></span>
+      <span class="si si3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 12l2 2 4-4"/></svg></span>
+    </div>
+    <p class="story-text" id="storyText">We build the parts your Shopify store is missing: <span class="hl">bigger orders</span> for your shop, <span class="hl">less busywork</span> for your team, and <span class="hl">one bill</span> instead of six apps.</p>
+  </div>
+</section>
+
+<!-- ============ GIANT WORDS (slide sideways with the scroll) ============ -->
+<div class="big" aria-hidden="true">
+  <div class="big-row" data-big="-1"><span class="solid">Bigger orders</span> <span class="dot"></span> <span class="ghost">Less busywork</span> <span class="dot"></span> <span class="solid">Bigger orders</span></div>
+  <div class="big-row" data-big="1"><span class="solid">One bill</span> <span class="dot"></span> <span class="ghost">Built for you</span> <span class="dot"></span> <span class="solid">One bill</span> <span class="dot"></span> <span class="ghost">Built for you</span></div>
+</div>
+
 <!-- ============ 01 BIGGER ORDERS ============ -->
-<section id="bigger" class="wrap section" data-reveal>
+<section id="bigger" class="wrap section pin" data-reveal>
   <div class="feature-grid">
     <div class="kt-rev feature-copy">
-      <div class="eyebrow"><span class="eyebrow-bar"></span><span data-c="bigger.eyebrow">MORE PER ORDER</span></div>
       <h2 class="h2" data-title="bigger"><span class="kt-m"><span class="kt-mi">Get</span></span> <span class="kt-m"><span class="kt-mi d1">the</span></span> <span class="kt-m"><span class="kt-mi d2">third</span></span> <span class="kt-m"><span class="kt-mi d3">item</span></span> <span class="kt-m"><span class="kt-mi d4">into</span></span> <span class="kt-m"><span class="kt-mi d5">the</span></span> <span class="kt-m"><span class="kt-mi d5">cart.</span></span></h2>
       <p class="lead feature-lead" data-c="bigger.lead">Bundles and free-gift goals right in the cart. Customers add more because it feels like a deal. Try it on the example store.</p>
       <div class="status-line"><span class="status-dot"></span><span id="s1">Customers build bigger carts on their own</span></div>
@@ -170,7 +197,7 @@
 </section>
 
 <!-- ============ 02 ORDER SORTING ============ -->
-<section id="sorting" class="wrap section band band-tint" data-reveal>
+<section id="sorting" class="wrap section band pin" data-reveal>
   <div class="feature-grid">
     <div class="kt-rev kt-mock">
       <div class="panel">
@@ -196,8 +223,7 @@
       </div>
       <p class="fig-cap"><span>New orders arrive, get tagged and land with the right team. Nobody opens them.</span></p>
     </div>
-    <div class="kt-rev feature-copy tone-cy">
-      <div class="eyebrow"><span class="eyebrow-bar"></span><span data-c="sorting.eyebrow">LESS MANUAL WORK</span></div>
+    <div class="kt-rev feature-copy">
       <h2 class="h2" data-title="sorting"><span class="kt-m"><span class="kt-mi">Nobody</span></span> <span class="kt-m"><span class="kt-mi d1">opens</span></span> <span class="kt-m"><span class="kt-mi d2">an</span></span> <span class="kt-m"><span class="kt-mi d3">order</span></span> <span class="kt-m"><span class="kt-mi d4">just</span></span> <span class="kt-m"><span class="kt-mi d5">to</span></span> <span class="kt-m"><span class="kt-mi d5">tag</span></span> <span class="kt-m"><span class="kt-mi d5">it.</span></span></h2>
       <p class="lead feature-lead" data-c="sorting.lead">Wholesale buyers get their prices, preorders get flagged, and every order lands with the right team. Nobody copy-pastes anything.</p>
       <div class="status-line"><span class="status-dot"></span><span id="s2">0 orders sorted · 0 by hand</span></div>
@@ -206,10 +232,9 @@
 </section>
 
 <!-- ============ 03 APPS ============ -->
-<section id="apps" class="wrap section" data-reveal>
+<section id="apps" class="wrap section pin" data-reveal>
   <div class="feature-grid">
     <div class="kt-rev feature-copy">
-      <div class="eyebrow"><span class="eyebrow-bar"></span><span data-c="apps.eyebrow">LOWER APP BILLS</span></div>
       <h2 class="h2" data-title="apps"><span class="kt-m"><span class="kt-mi">Six</span></span> <span class="kt-m"><span class="kt-mi d1">app</span></span> <span class="kt-m"><span class="kt-mi d2">bills,</span></span> <span class="kt-m"><span class="kt-mi d3">or</span></span> <span class="kt-m"><span class="kt-mi d4">one?</span></span></h2>
       <p class="lead feature-lead" data-c="apps.lead">Most stores pay for several apps that overlap. We replace them with one build that does exactly what you need. Press the button to see it.</p>
       <div class="status-line"><span class="status-dot"></span><span id="s3">6 separate apps today</span></div>
@@ -238,7 +263,7 @@
               </div>
               <div id="appsAfter" class="kt-pop apps-after" hidden>
                 <div class="custom-app">
-                  <span class="custom-ico"><svg class="logo" width="24" height="24" viewBox="0 0 48 48" role="img" aria-label="ShopEngine logo" data-cfg-label><polygon points="24,4 41.3,14 41.3,34 24,44 6.7,34 6.7,14" fill="none" stroke="#FFFFFF" stroke-width="4"></polygon><circle cx="24" cy="24" r="7.5" fill="none" stroke="#FFFFFF" stroke-width="4"></circle></svg></span>
+                  <span class="custom-ico"><svg class="logo" width="24" height="24" viewBox="0 0 48 48" role="img" aria-label="ShopEngine logo" data-cfg-label><polygon points="24,4 41.3,14 41.3,34 24,44 6.7,34 6.7,14" fill="none" stroke="#FFFFFF" stroke-width="4"></polygon><circle class="ac-stroke" cx="24" cy="24" r="7.5" fill="none" stroke-width="4"></circle></svg></span>
                   <span class="custom-txt"><span class="custom-name">Your custom app</span><span class="custom-sub">Built for your store · one bill</span></span>
                   <span class="chip chip-ok">Active</span>
                 </div>
@@ -261,10 +286,9 @@
 </section>
 
 <!-- ============ SHOPIFY-NATIVE ============ -->
-<section id="fit" class="wrap sec-fit band band-white" data-reveal>
+<section id="fit" class="wrap sec-fit band" data-reveal>
   <div class="kt-rev sec-head">
     <div class="sec-title">
-      <div class="eyebrow"><span class="eyebrow-bar"></span><span data-c="fit.eyebrow">SHOPIFY-NATIVE</span></div>
       <h2 class="h2" data-title="fit"><span class="kt-m"><span class="kt-mi">It</span></span> <span class="kt-m"><span class="kt-mi d1">lives</span></span> <span class="kt-m"><span class="kt-mi d2">inside</span></span> <span class="kt-m"><span class="kt-mi d3">Shopify,</span></span> <span class="kt-m"><span class="kt-mi d4">not</span></span> <span class="kt-m"><span class="kt-mi d5">next</span></span> <span class="kt-m"><span class="kt-mi d5">to</span></span> <span class="kt-m"><span class="kt-mi d5">it.</span></span></h2>
     </div>
     <p class="lead fit-lead" data-c="fit.lead">Everything we build runs on Shopify itself, so it feels like part of your store, not another tool to manage.</p>
@@ -279,9 +303,9 @@
 
 <!-- ============ PARTS CATALOG ============ -->
 <section id="parts" class="wrap sec-parts" data-reveal>
+  <div class="gears" aria-hidden="true"><svg class="bg-gear g3" data-dir="1" data-off="8" viewBox="0 0 56 56"><use href="#gear-outline"></use></svg></div>
   <div class="kt-rev sec-head">
     <div class="sec-title">
-      <div class="eyebrow"><span class="eyebrow-bar"></span><span data-c="parts.eyebrow">PARTS CATALOG</span></div>
       <h2 class="h2" data-title="parts"><span class="kt-m"><span class="kt-mi">The</span></span> <span class="kt-m"><span class="kt-mi d1">parts</span></span> <span class="kt-m"><span class="kt-mi d2">list</span></span></h2>
     </div>
     <p class="lead parts-lead" data-c="parts.lead">Every part is built for your store. You see the price and timeline before we start.</p>
@@ -301,18 +325,17 @@
 </section>
 
 <!-- ============ ASSEMBLY LINE ============ -->
-<section id="steps" class="wrap sec-steps band band-dark on-dark" data-reveal>
+<section id="steps" class="wrap sec-steps band" data-reveal>
   <div class="kt-rev sec-title">
-    <div class="eyebrow"><span class="eyebrow-bar"></span><span data-c="steps.eyebrow">ASSEMBLY LINE</span></div>
     <h2 class="h2" data-title="steps"><span class="kt-m"><span class="kt-mi">How</span></span> <span class="kt-m"><span class="kt-mi d1">a</span></span> <span class="kt-m"><span class="kt-mi d2">build</span></span> <span class="kt-m"><span class="kt-mi d3">goes</span></span></h2>
   </div>
   <div class="steps-track">
-    <div aria-hidden="true" class="steps-line"></div>
+    <div aria-hidden="true" class="steps-line"><span class="steps-fill"></span><span class="steps-crate"></span></div>
     <div class="steps-grid" id="stepsGrid">
-      <div class="kt-rev step"><span aria-hidden="true" class="step-mark is-active"></span><div class="step-num">Step 1</div><div class="step-title">Audit</div><div class="card-text">We look at your store and find what costs you time and money. One day.</div></div>
-      <div class="kt-rev step"><span aria-hidden="true" class="step-mark"></span><div class="step-num">Step 2</div><div class="step-title">Plan</div><div class="card-text">You get a clear plan, price and timeline before we start.</div></div>
-      <div class="kt-rev step"><span aria-hidden="true" class="step-mark"></span><div class="step-num">Step 3</div><div class="step-title">Build</div><div class="card-text">We build and test it safely, away from your live store.</div></div>
-      <div class="kt-rev step"><span aria-hidden="true" class="step-mark"></span><div class="step-num">Step 4</div><div class="step-title">Launch + care</div><div class="card-text">We launch it and keep it running.</div></div>
+      <div class="kt-rev step"><span aria-hidden="true" class="step-mark"></span><div class="step-num">Step 01</div><div class="step-title">Audit</div><div class="card-text">We look at your store and find what costs you time and money. One day.</div></div>
+      <div class="kt-rev step"><span aria-hidden="true" class="step-mark"></span><div class="step-num">Step 02</div><div class="step-title">Plan</div><div class="card-text">You get a clear plan, price and timeline before we start.</div></div>
+      <div class="kt-rev step"><span aria-hidden="true" class="step-mark"></span><div class="step-num">Step 03</div><div class="step-title">Build</div><div class="card-text">We build and test it safely, away from your live store.</div></div>
+      <div class="kt-rev step"><span aria-hidden="true" class="step-mark"></span><div class="step-num">Step 04</div><div class="step-title">Launch + care</div><div class="card-text">We launch it and keep it running.</div></div>
     </div>
   </div>
 </section>
@@ -335,7 +358,8 @@
 
 <!-- ============ CONTACT ============ -->
 <section id="contact" class="wrap sec-contact" data-reveal>
-  <div class="kt-rev cta on-dark">
+  <div class="kt-rev cta">
+    <div class="gears" aria-hidden="true"><svg class="bg-gear g4" data-dir="1" data-off="0" viewBox="0 0 56 56"><use href="#gear-outline"></use></svg><div class="gear3d g5"><svg class="bg-gear" data-dir="-2" data-off="15" viewBox="0 0 56 56"><use href="#gear-solid"></use></svg></div></div>
     <div class="cta-inner">
       <div class="cta-copy">
         <h2 class="h2 h2-xl" data-title="contact"><span class="kt-m"><span class="kt-mi">Start</span></span> <span class="kt-m"><span class="kt-mi d1">with</span></span> <span class="kt-m"><span class="kt-mi d2">a</span></span> <span class="accent"><span class="kt-m"><span class="kt-mi d3">1-day</span></span> <span class="kt-m"><span class="kt-mi d4">audit.</span></span></span></h2>
@@ -351,12 +375,12 @@
 </section>
 
 <!-- ============ FOOTER ============ -->
-<footer class="site-footer on-dark">
+<footer class="site-footer">
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-brand">
         <div class="footer-logo">
-          <svg class="logo" data-logo="22" width="22" height="22" viewBox="0 0 48 48" role="img" aria-label="ShopEngine logo" data-cfg-label><polygon points="24,4 41.3,14 41.3,34 24,44 6.7,34 6.7,14" fill="none" stroke="#F3F6F4" stroke-width="4"></polygon><circle cx="24" cy="24" r="7.5" fill="none" stroke="#5FD98A" stroke-width="4"></circle></svg>
+          <svg class="logo" data-logo="22" width="22" height="22" viewBox="0 0 48 48" role="img" aria-label="ShopEngine logo" data-cfg-label><polygon points="24,4 41.3,14 41.3,34 24,44 6.7,34 6.7,14" class="fg-stroke" fill="none" stroke-width="4"></polygon><circle class="ac-stroke" cx="24" cy="24" r="7.5" fill="none" stroke-width="4"></circle></svg>
           <span class="footer-name"><span data-cfg="brand">ShopEngine</span> <span data-cfg="suf">Labs</span></span>
         </div>
         <p class="footer-line" data-cfg="footerLine">Custom Shopify apps</p>
@@ -367,7 +391,7 @@
         <div class="f-col"><span class="f-k">On this page</span><a href="#demo">See it work</a><a href="#parts">What we build</a><a href="#steps">How it works</a></div>
       </div>
     </div>
-    <div class="footer-bottom">© <span id="year">2026</span> <span data-cfg="brand">ShopEngine</span> <span data-cfg="suf">Labs</span></div>
+    <div class="footer-bottom"><span>© <span id="year">2026</span> <span data-cfg="brand">ShopEngine</span> <span data-cfg="suf">Labs</span></span><span>Made to order, part by part</span></div>
   </div>
 </footer>
 

@@ -46,13 +46,13 @@ collections:
             widget: object
             collapsed: true
             fields:
-              - { label: Accent (main), name: accent, widget: color, hint: "Buttons, highlights, gears. Default #16803C" }
-              - { label: Accent 2, name: accent2, widget: color, hint: "Second highlight (section 02, some parts). Default #0B6FA4" }
-              - { label: Background, name: background, widget: color, hint: "Default #EEEDE7. The page is designed light; dark backgrounds will reduce contrast." }
+              - { label: Accent (main), name: accent, widget: color, hint: "Buttons, highlights, gears. Default #2F5BFF (blue)" }
+              - { label: Accent 2, name: accent2, widget: color, hint: "Second highlight (some parts). Default #FFD23F" }
+              - { label: Background, name: background, widget: color, hint: "Default #F6F3EC. The page is designed light (warm paper)." }
               - { label: Panel / card background, name: panel, widget: color, hint: "Default #FFFFFF" }
-              - { label: Main text, name: text, widget: color, hint: "Default #0D1210" }
-              - { label: Secondary text, name: muted, widget: color, hint: "Paragraphs. Default #39413C" }
-              - { label: Small labels, name: label, widget: color, hint: "Mono captions. Default #5E6862" }
+              - { label: Main text, name: text, widget: color, hint: "Default #141414" }
+              - { label: Secondary text, name: muted, widget: color, hint: "Paragraphs. Default #3E3E3E" }
+              - { label: Small labels, name: label, widget: color, hint: "Mono captions. Default #6C6A64" }
 
           # ---------------- Fonts ----------------
           - label: Fonts
@@ -63,17 +63,17 @@ collections:
               - label: Headings
                 name: heading
                 widget: select
-                default: Schibsted Grotesk
+                default: Archivo
                 options: [Schibsted Grotesk, Archivo, Space Grotesk, Manrope, Sora, Outfit, Plus Jakarta Sans, Bricolage Grotesque, DM Sans, Montserrat, Poppins, Inter]
               - label: Body text
                 name: body
                 widget: select
-                default: Hanken Grotesk
+                default: IBM Plex Sans
                 options: [Hanken Grotesk, IBM Plex Sans, Inter, DM Sans, Manrope, Work Sans, Plus Jakarta Sans, Outfit, Poppins]
               - label: Mono labels
                 name: mono
                 widget: select
-                default: JetBrains Mono
+                default: IBM Plex Mono
                 options: [JetBrains Mono, IBM Plex Mono, DM Mono, Space Mono, Fira Code]
 
           # ---------------- Header ----------------

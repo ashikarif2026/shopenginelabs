@@ -9,18 +9,18 @@
     "website": "shopenginelabs.com"
   },
   "theme": {
-    "accent": "#16803C",
-    "accent2": "#0B6FA4",
-    "background": "#EEEDE7",
+    "accent": "#2F5BFF",
+    "accent2": "#FFD23F",
+    "background": "#F6F3EC",
     "panel": "#FFFFFF",
-    "text": "#0D1210",
-    "muted": "#39413C",
-    "label": "#5E6862"
+    "text": "#141414",
+    "muted": "#3E3E3E",
+    "label": "#6C6A64"
   },
   "fonts": {
-    "heading": "Schibsted Grotesk",
-    "body": "Hanken Grotesk",
-    "mono": "JetBrains Mono"
+    "heading": "Archivo",
+    "body": "IBM Plex Sans",
+    "mono": "IBM Plex Mono"
   },
   "nav": {
     "demo": "See it work",
