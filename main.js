@@ -18,15 +18,15 @@ const CONFIG = {
     website: 'shopenginelabs.com'
   },
   theme: {
-    accent: '#16803C',
-    accent2: '#0B6FA4',
-    background: '#EEEDE7',
+    accent: '#2F5BFF',
+    accent2: '#FFD23F',
+    background: '#F6F3EC',
     panel: '#FFFFFF',
-    text: '#0D1210',
-    muted: '#39413C',
-    label: '#5E6862'
+    text: '#141414',
+    muted: '#3E3E3E',
+    label: '#6C6A64'
   },
-  fonts: { heading: 'Schibsted Grotesk', body: 'Hanken Grotesk', mono: 'JetBrains Mono' },
+  fonts: { heading: 'Archivo', body: 'IBM Plex Sans', mono: 'IBM Plex Mono' },
   contentUrl: 'content/site.json'
 };
 
@@ -106,7 +106,7 @@ const CONFIG = {
     'IBM Plex Sans': '400;500;600;700', 'Space Grotesk': '400;500;600;700', 'Fira Code': '400;500;600;700',
     'IBM Plex Mono': '400;500', 'DM Mono': '400;500', 'Space Mono': '400;700', 'JetBrains Mono': '400;500'
   };
-  const PRELOADED_FONTS = ['Schibsted Grotesk', 'Hanken Grotesk', 'JetBrains Mono', 'Inter'];
+  const PRELOADED_FONTS = ['Archivo', 'IBM Plex Sans', 'IBM Plex Mono', 'Inter'];
   function applyFonts(fonts) {
     const f = Object.assign({}, CONFIG.fonts, fonts);
     ['heading', 'body', 'mono'].forEach((k) => { if (!str(f[k])) f[k] = CONFIG.fonts[k]; });
@@ -233,7 +233,7 @@ const CONFIG = {
         const d = stagger(mk('div', 'kt-rev step'), i, 50);
         const mark = mk('span', 'step-mark');
         mark.setAttribute('aria-hidden', 'true');
-        d.append(mark, mk('div', 'step-num', 'Step ' + (i + 1)), mk('div', 'step-title', s.title || ''), mk('div', 'card-text', s.text || ''));
+        d.append(mark, mk('div', 'step-num', 'Step ' + String(i + 1).padStart(2, '0')), mk('div', 'step-title', s.title || ''), mk('div', 'card-text', s.text || ''));
         grid.appendChild(d);
       });
     }
@@ -583,104 +583,238 @@ const CONFIG = {
     els.forEach((el) => io.observe(el));
   }
 
-  /* ---------- Depth ----------
-     The slab behind each demo (a CSS pseudo-element) drifts against the
-     scroll by a few pixels, read from --py. Off under reduced motion. */
-  function initDepth() {
-    if (reduce) return;
-    const els = $$('#demo, .kt-mock');
-    let queued = false;
-    function update() {
-      queued = false;
-      const vh = window.innerHeight || 800;
-      els.forEach((el) => {
-        const r = el.getBoundingClientRect();
-        if (r.bottom < -200 || r.top > vh + 200) return;
-        const d = (r.top + r.height / 2) - vh / 2;
-        const lim = el.id === 'demo' ? 8 : 16; // keep each layer tucked behind its demo
-        setStyle(el, '--py', Math.max(-lim, Math.min(lim, d * 0.05)).toFixed(1) + 'px');
+  /* ---------- Motion ----------
+     One animation frame drives every scroll scene, so they all share a clock.
+     Each scene reads where its section sits in the viewport, turns that into
+     a 0 → 1 progress and writes transforms directly (no libraries):
+       · hero: copy blurs away, the demo tilts up into place
+       · story: pinned; icons pop in and merge, the sentence lights up
+       · giant words: slide sideways, motion-blurred by scroll speed
+       · features (large screens): pinned; demo rises in, copy blurs in/out
+       · assembly line: draws as you scroll, the screen floods blue
+       · final call: grows into place
+       · gears: turn with time, faster while scrolling
+     Under prefers-reduced-motion none of this runs and the page is static. */
+
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+  const backOut = (t) => { const c = 1.70158; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+
+  // Split the hero headline into lines → words → letters. Reads the DOM, so it
+  // works the same with CMS text or the HTML's own text.
+  function splitHero() {
+    const h = document.querySelector('.kinetic');
+    if (!h) return;
+    const acc = h.querySelector('.accent');
+    const b = acc ? acc.textContent.replace(/\s+/g, ' ').trim() : '';
+    if (acc) acc.remove();
+    const a = h.textContent.replace(/\s+/g, ' ').trim();
+    h.textContent = '';
+    h.setAttribute('aria-label', (a + ' ' + b).trim());
+    let i = 0;
+    [[a, ''], [b, ' accent']].forEach(([text, cls]) => {
+      if (!text) return;
+      const ln = mk('span', 'ln' + cls);
+      ln.setAttribute('aria-hidden', 'true');
+      text.split(' ').forEach((word, wi) => {
+        if (wi) ln.appendChild(document.createTextNode(' '));
+        const wd = mk('span', 'wd');
+        Array.from(word).forEach((c) => { const ch = mk('span', 'ch', c); ch.style.setProperty('--i', i++); wd.appendChild(ch); });
+        ln.appendChild(wd);
+      });
+      h.appendChild(ln);
+    });
+  }
+
+  // Stagger the blur-in of each word in every section heading.
+  function headingDelays() {
+    $$('.h2').forEach((h) => $$('.kt-m', h).forEach((m) => { const mi = m.firstElementChild; if (mi) mi.style.setProperty('--d', ($$('.kt-m', h).indexOf(m) * 60) + 'ms'); }));
+  }
+
+  // Wrap each word of the story sentence so it can light up on its own.
+  // Words inside a .hl phrase keep the .hl class (they get a yellow highlight).
+  function splitStory() {
+    const p = $('storyText');
+    if (!p) return;
+    const parts = Array.from(p.childNodes);
+    p.textContent = '';
+    parts.forEach((n) => {
+      const hl = n.nodeType === 1 && n.classList.contains('hl');
+      String(n.textContent).split(/(\s+)/).forEach((w) => {
+        if (!w) return;
+        if (/^\s+$/.test(w)) { p.appendChild(document.createTextNode(' ')); return; }
+        p.appendChild(mk('span', 'sw' + (hl ? ' hl' : ''), w));
+      });
+    });
+  }
+
+  function initMotion() {
+    const steps = $$('#stepsGrid .step');
+    const stepsTrack = document.querySelector('.steps-track');
+    if (reduce) { // one still frame: the line drawn, every station lit
+      if (stepsTrack) setStyle(stepsTrack, '--p', '1');
+      steps.forEach((s) => s.classList.add('is-on'));
+      return;
+    }
+
+    const vh = () => window.innerHeight || 800;
+    const vw = () => document.documentElement.clientWidth || 1200;
+    const visible = (r, pad) => r.bottom > -(pad || 0) && r.top < vh() + (pad || 0);
+
+    const gears = $$('.bg-gear').map((el) => ({ el, dir: +el.getAttribute('data-dir') || 1, off: +el.getAttribute('data-off') || 0 }));
+    const heroCopy = document.querySelector('.hero-copy');
+    const demo = $('demo'), demoPanel = demo && demo.querySelector('.panel');
+    const story = $('story'), icons = $$('.si'), words = $$('#storyText .sw');
+    const rows = $$('.big-row').map((el) => ({ el, dir: +el.getAttribute('data-big') || 1 }));
+    const pins = $$('.pin').map((sec) => ({ sec, copy: sec.querySelector('.feature-copy'), mock: sec.querySelector('.kt-mock'), panel: sec.querySelector('.kt-mock .panel') }));
+    const stepsSec = $('steps');
+    const cta = document.querySelector('.cta');
+    const pinMq = window.matchMedia('(min-width: 1000px) and (min-height: 700px)');
+
+    // Elements whose style is now written every frame lose their CSS transition,
+    // otherwise each write would restart a 1s ease and the scrub would lag.
+    const scrubbed = [heroCopy, demoPanel, cta].concat(icons, rows.map((r) => r.el));
+    scrubbed.forEach((el) => { if (el) el.style.transition = 'none'; });
+    function pinMode(on) {
+      pins.forEach((p) => [p.copy, p.mock, p.panel].forEach((el) => {
+        if (!el) return;
+        ['transition', 'opacity', 'filter', 'transform'].forEach((k) => { el.style[k] = ''; });
+        if (el._s) el._s = {};
+        if (on) el.style.transition = 'none';
+      }));
+    }
+    let pinned = pinMq.matches;
+    pinMode(pinned);
+    pinMq.addEventListener('change', () => { pinned = pinMq.matches; pinMode(pinned); });
+
+    let lastT = performance.now(), lastY = window.scrollY, vel = 0, spin = 0;
+
+    function frame(t) {
+      const dt = Math.min(0.05, (t - lastT) / 1000);
+      lastT = t;
+      const y = window.scrollY, H = vh();
+      vel += ((dt > 0 ? Math.abs(y - lastY) / dt : 0) - vel) * 0.12;
+      lastY = y;
+
+      // Gears: idle turn, faster while the page moves.
+      spin += dt * 7 * (1 + Math.min(vel / 260, 12));
+      gears.forEach((g) => setStyle(g.el, 'transform', 'rotate(' + (spin * g.dir + g.off).toFixed(2) + 'deg)'));
+
+      // Hero: the copy blurs and lifts away; the demo tilts up to face you.
+      if (heroCopy && y < H * 1.5) {
+        const p = clamp01(y / (H * 0.7));
+        setStyle(heroCopy, 'opacity', (1 - p).toFixed(3));
+        setStyle(heroCopy, 'filter', 'blur(' + (p * 14).toFixed(1) + 'px)');
+        setStyle(heroCopy, 'transform', 'translateY(' + (-p * 90).toFixed(1) + 'px) scale(' + (1 - p * 0.06).toFixed(3) + ')');
+      }
+      if (demoPanel) {
+        const r = demo.getBoundingClientRect();
+        if (visible(r, 200)) {
+          const q = clamp01((H - r.top) / (H * 0.75));
+          setStyle(demoPanel, 'transform', 'perspective(1600px) rotateX(' + ((1 - q) * 24).toFixed(2) + 'deg) scale(' + (0.86 + 0.14 * q).toFixed(3) + ')');
+        }
+      }
+
+      // Story: pinned. Icons pop in one by one, then slide together; then the
+      // sentence lights up word by word.
+      if (story) {
+        const r = story.getBoundingClientRect();
+        if (visible(r, 100)) {
+          const p = clamp01(-r.top / (r.height - H));
+          const m = clamp01((p - 0.28) / 0.14);
+          icons.forEach((el, i) => {
+            const a = clamp01((p - 0.02 - i * 0.08) / 0.09);
+            const spread = (i - 1) * el.offsetWidth * 1.07 * (1 - m);
+            setStyle(el, 'transform', 'translateX(' + spread.toFixed(1) + 'px) scale(' + (a > 0 ? backOut(a) : 0).toFixed(3) + ')');
+          });
+          const n = words.length;
+          words.forEach((w, k) => w.classList.toggle('on', p > 0.36 + 0.52 * (k / n)));
+        }
+      }
+
+      // Giant words: slide in opposite directions, smeared by scroll speed.
+      if (rows.length) {
+        const blur = Math.min(vel / 300, 10);
+        rows.forEach((row) => {
+          const r = row.el.getBoundingClientRect();
+          if (!visible(r, 300)) return;
+          const off = (r.top + r.height / 2) - H / 2;
+          const x = -(row.el.scrollWidth - vw()) / 2 + row.dir * off * 0.7;
+          setStyle(row.el, 'transform', 'translate3d(' + x.toFixed(1) + 'px,0,0)');
+          setStyle(row.el, 'filter', blur > 0.4 ? 'blur(' + blur.toFixed(1) + 'px)' : 'none');
+        });
+      }
+
+      // Features: each section pins; its demo rises and straightens, its copy
+      // arrives out of a blur, holds, then both blur away as the next arrives.
+      if (pinned) {
+        pins.forEach((pn) => {
+          const r = pn.sec.getBoundingClientRect();
+          if (!visible(r, 100)) return;
+          const e = clamp01((H - r.top) / H);                       // arriving
+          const x = clamp01((-r.top / (r.height - H) - 0.72) / 0.28); // leaving
+          if (pn.copy) {
+            setStyle(pn.copy, 'opacity', (e * (1 - x)).toFixed(3));
+            setStyle(pn.copy, 'filter', 'blur(' + (((1 - e) + x) * 14).toFixed(1) + 'px)');
+            setStyle(pn.copy, 'transform', 'translateY(' + ((1 - e) * 70 - x * 70).toFixed(1) + 'px)');
+          }
+          if (pn.mock) { // the panel and its caption leave together
+            setStyle(pn.mock, 'opacity', (1 - x * 0.85).toFixed(3));
+            setStyle(pn.mock, 'filter', x > 0.01 ? 'blur(' + (x * 10).toFixed(1) + 'px)' : 'none');
+            setStyle(pn.mock, 'transform', 'none');
+          }
+          if (pn.panel) {
+            setStyle(pn.panel, 'transform', 'perspective(1600px) translateY(' + ((1 - e) * 220 - x * 120).toFixed(1) + 'px) rotateX(' + ((1 - e) * 20).toFixed(2) + 'deg) scale(' + (0.88 + 0.12 * e - x * 0.06).toFixed(3) + ')');
+          }
+        });
+      }
+
+      // Assembly line: draws from the lower third to mid-screen; floods blue
+      // while the section holds the middle of the screen.
+      if (stepsTrack) {
+        const r = stepsTrack.getBoundingClientRect();
+        if (visible(r, 100)) {
+          const p = clamp01((H * 0.85 - r.top) / (H * 0.45));
+          setStyle(stepsTrack, '--p', p.toFixed(3));
+          steps.forEach((s, i) => s.classList.toggle('is-on', p >= i / Math.max(1, steps.length - 1) - 0.001));
+        }
+      }
+      if (stepsSec) {
+        const r = stepsSec.getBoundingClientRect();
+        stepsSec.classList.toggle('is-flood', r.top < H * 0.45 && r.bottom > H * 0.55);
+      }
+
+      // Final call: grows from 90% to full size as it arrives.
+      if (cta) {
+        const r = cta.getBoundingClientRect();
+        if (visible(r, 100)) setStyle(cta, 'transform', 'scale(' + (0.9 + 0.1 * clamp01((H - r.top) / (H * 0.7))).toFixed(3) + ')');
+      }
+
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+
+    // Hero letters near the pointer widen and thicken; the rest settle back.
+    const h = document.querySelector('.kinetic');
+    if (!h || !window.matchMedia('(pointer: fine)').matches) return;
+    const chars = $$('.ch', h);
+    // Letter centres in page coordinates, measured at rest (when the pointer
+    // enters), so the widening letters do not feed back into the distances.
+    let boxes = null, raf = null, px = 0, py = 0, on = false;
+    function wave() {
+      raf = null;
+      chars.forEach((c, i) => {
+        const d = on && boxes ? Math.hypot(px - boxes[i][0], (py - boxes[i][1]) * 1.4) : 999;
+        const f = Math.max(0, 1 - d / 220);
+        c.style.setProperty('--w', (112 + 13 * f).toFixed(1));
+        c.style.setProperty('--wg', Math.round(800 + 100 * f));
       });
     }
-    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
-    window.addEventListener('scroll', queue, { passive: true });
-    window.addEventListener('resize', queue);
-    update();
-  }
-
-  /* ---------- Cursor tilt ----------
-     Once the hero demo's entrance animation settles, it leans toward the
-     pointer in 3D and its two stacked card layers drift at their own rate,
-     like a short stack of cards catching the light. Fine-pointer only. */
-  function initTilt() {
-    if (reduce || !window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
-    const demo = $('demo'), hero = document.querySelector('.hero');
-    if (!demo || !hero) return;
-    const clamp = (v, lim) => Math.max(-lim, Math.min(lim, v));
-    let raf = null, rx = 0, ry = 0, mx = 0, my = 0;
-    function apply() {
-      raf = null;
-      setStyle(demo, '--rx', rx.toFixed(2) + 'deg');
-      setStyle(demo, '--ry', ry.toFixed(2) + 'deg');
-      setStyle(demo, '--mx', mx.toFixed(1) + 'px');
-      setStyle(demo, '--my', my.toFixed(1) + 'px');
-    }
-    function queue() { if (!raf) raf = requestAnimationFrame(apply); }
-    function onMove(e) {
-      const r = demo.getBoundingClientRect();
-      const px = clamp((e.clientX - (r.left + r.width / 2)) / (r.width / 2), 1);
-      const py = clamp((e.clientY - (r.top + r.height / 2)) / (r.height / 2), 1);
-      demo.classList.add('is-active');
-      ry = px * 6;    // turn toward the cursor
-      rx = py * -5;
-      mx = px * 10;   // stacked cards drift a little further than the tilt
-      my = py * 8;
-      queue();
-    }
-    function onLeave() {
-      demo.classList.remove('is-active');
-      rx = ry = mx = my = 0;
-      queue();
-    }
-    hero.addEventListener('pointermove', onMove);
-    hero.addEventListener('pointerleave', onLeave);
-  }
-
-  // Same idea as initTilt, but self-contained per card: smaller angles, and
-  // side-to-side (--ry) kept noticeably quieter than the up/down tilt.
-  function bindCardTilt(el, maxRX, maxRY, lift) {
-    const clamp = (v, lim) => Math.max(-lim, Math.min(lim, v));
-    let raf = null, rx = 0, ry = 0, ty = 0;
-    function apply() {
-      raf = null;
-      setStyle(el, '--rx', rx.toFixed(2) + 'deg');
-      setStyle(el, '--ry', ry.toFixed(2) + 'deg');
-      setStyle(el, '--ty', ty.toFixed(1) + 'px');
-    }
-    function queue() { if (!raf) raf = requestAnimationFrame(apply); }
-    function onMove(e) {
-      const r = el.getBoundingClientRect();
-      const px = clamp((e.clientX - (r.left + r.width / 2)) / (r.width / 2), 1);
-      const py = clamp((e.clientY - (r.top + r.height / 2)) / (r.height / 2), 1);
-      el.classList.add('is-active');
-      ry = px * maxRY;
-      rx = py * -maxRX;
-      ty = -lift;
-      queue();
-    }
-    function onLeave() {
-      el.classList.remove('is-active');
-      rx = ry = ty = 0;
-      queue();
-    }
-    el.addEventListener('pointermove', onMove);
-    el.addEventListener('pointerleave', onLeave);
-  }
-
-  function initCardTilts() {
-    if (reduce || !window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
-    $$('.fit-card').forEach((el) => bindCardTilt(el, 3, 1.8, 3));
-    $$('.kt-faq').forEach((el) => bindCardTilt(el, 2.5, 1.4, 2));
-    $$('.kt-mock .panel').forEach((el) => bindCardTilt(el, 4, 2, 4));
+    const queue = () => { if (!raf) raf = requestAnimationFrame(wave); };
+    h.addEventListener('pointerenter', () => {
+      boxes = chars.map((c) => { const r = c.getBoundingClientRect(); return [r.left + r.width / 2 + window.scrollX, r.top + r.height / 2 + window.scrollY]; });
+    });
+    h.addEventListener('pointermove', (e) => { px = e.pageX; py = e.pageY; on = true; queue(); });
+    h.addEventListener('pointerleave', () => { on = false; queue(); });
   }
 
   /* ---------- Boot ---------- */
@@ -691,6 +825,9 @@ const CONFIG = {
     const stuck = () => hdr.classList.toggle('is-stuck', window.scrollY > 8);
     window.addEventListener('scroll', stuck, { passive: true });
     stuck();
+    splitHero();
+    headingDelays();
+    splitStory();
     T0 = performance.now() - (reduce ? 20000 : 0);
     cacheDom();
     bindEvents();
@@ -700,9 +837,7 @@ const CONFIG = {
     render();
     setInterval(tick, reduce ? 1000 : 60);
     setTimeout(initReveal, 120);
-    initDepth();
-    initTilt();
-    initCardTilts();
+    initMotion();
   }
   function showPage() { document.documentElement.classList.remove('cms-wait'); }
   function safeApply(c) { try { applyContent(c); } catch (e) { console.error('Content could not be applied:', e); } }
