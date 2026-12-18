@@ -75,7 +75,6 @@
   <div class="gears" aria-hidden="true"><svg class="bg-gear g1" data-dir="1" data-off="0" viewBox="0 0 56 56"><use href="#gear-outline"></use></svg><div class="gear3d g2"><svg class="bg-gear" data-dir="-2" data-off="15" viewBox="0 0 56 56"><use href="#gear-solid"></use></svg></div></div>
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <a class="hero-notice" href="#contact"><span class="hero-notice-tag" data-c="hero.noticeTag">Shopify Plus</span><span class="hero-notice-txt" data-c="hero.notice">Shopify Scripts stopped on June 30, 2026. Lost discounts or shipping rules? We rebuild them as Shopify Functions.</span><span aria-hidden="true" class="hero-notice-go">→</span></a>
       <h1 class="h1 kinetic" data-title="hero"><span class="kt-m"><span class="kt-mi">Your</span></span> <span class="kt-m"><span class="kt-mi">store</span></span> <span class="kt-m"><span class="kt-mi">runs</span></span> <span class="kt-m"><span class="kt-mi">itself.</span></span> <span class="accent"><span class="kt-m"><span class="kt-mi">You</span></span> <span class="kt-m"><span class="kt-mi">run</span></span> <span class="kt-m"><span class="kt-mi">the</span></span> <span class="kt-m"><span class="kt-mi">business.</span></span></span></h1>
       <div class="hero-row">
         <p class="lead hero-lead" data-c="hero.lead">We build the features your Shopify store is missing. Orders get bigger, busywork disappears, and you can watch it happen below.</p>
@@ -496,6 +495,13 @@
 </div>
 
 <!-- Row templates cloned by main.js -->
+<!-- ============ NOTICE (slides in once; remembered when closed) ============ -->
+<aside class="toast" id="toast" aria-label="Notice" hidden>
+  <div class="toast-top"><span class="toast-tag" data-c="hero.noticeTag">Shopify Plus</span><button type="button" class="toast-x" id="toastX" aria-label="Close notice">×</button></div>
+  <p class="toast-txt" data-c="hero.notice">Shopify Scripts stopped on June 30, 2026. Lost discounts or shipping rules? We rebuild them as Shopify Functions.</p>
+  <a class="toast-go" id="toastGo" href="#contact">Get it fixed <span aria-hidden="true">→</span></a>
+</aside>
+
 <template id="tpl-feed"><div class="feed-row"><span class="chip feed-chip" data-f="chip"></span><span class="feed-text" data-f="text"></span><span class="feed-ago" data-f="ago"></span></div></template>
 <template id="tpl-order"><div class="kt-og og-row"><span class="og-id" data-f="id"></span><span class="kt-oc og-who" data-f="who"></span><span><span class="chip" data-f="tag"></span></span><span><span class="chip" data-f="status"></span></span></div></template>
 <template id="tpl-cart"><div class="cart-row"><span data-f="name"></span><span data-f="price"></span></div></template>

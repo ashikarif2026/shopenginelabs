@@ -968,6 +968,26 @@ const CONFIG = {
     h.addEventListener('pointerleave', () => { on = false; queue(); });
   }
 
+  /* ---------- Notice toast: slides in once, stays closed after dismissal ---------- */
+  function initToast() {
+    const t = $('toast'), KEY = 'se-notice-scripts-closed';
+    if (!t) return;
+    let closed = false;
+    try { closed = localStorage.getItem(KEY) === '1'; } catch (e) { /* storage blocked */ }
+    if (closed || !str(t.querySelector('.toast-txt').textContent)) return;
+    const hide = () => {
+      try { localStorage.setItem(KEY, '1'); } catch (e) { /* storage blocked */ }
+      t.classList.remove('is-in');
+      setTimeout(() => { t.hidden = true; }, reduce ? 0 : 500);
+    };
+    $('toastX').addEventListener('click', hide);
+    $('toastGo').addEventListener('click', hide);
+    setTimeout(() => {
+      t.hidden = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add('is-in')));
+    }, reduce ? 0 : 3500);
+  }
+
   /* ---------- Boot ---------- */
   function start() {
     const yr = $('year'); if (yr) yr.textContent = new Date().getFullYear();
@@ -990,6 +1010,7 @@ const CONFIG = {
     setInterval(tick, reduce ? 1000 : 60);
     setTimeout(initReveal, 120);
     initMotion();
+    initToast();
   }
   function showPage() { document.documentElement.classList.remove('cms-wait'); }
   function safeApply(c) { try { applyContent(c); } catch (e) { console.error('Content could not be applied:', e); } }
