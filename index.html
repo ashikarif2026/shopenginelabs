@@ -75,6 +75,7 @@
   <div class="gears" aria-hidden="true"><svg class="bg-gear g1" data-dir="1" data-off="0" viewBox="0 0 56 56"><use href="#gear-outline"></use></svg><div class="gear3d g2"><svg class="bg-gear" data-dir="-2" data-off="15" viewBox="0 0 56 56"><use href="#gear-solid"></use></svg></div></div>
   <div class="wrap hero-inner">
     <div class="hero-copy">
+      <a class="hero-notice" href="#contact"><span class="hero-notice-tag" data-c="hero.noticeTag">Shopify Plus</span><span class="hero-notice-txt" data-c="hero.notice">Shopify Scripts stopped on June 30, 2026. Lost discounts or shipping rules? We rebuild them as Shopify Functions.</span><span aria-hidden="true" class="hero-notice-go">→</span></a>
       <h1 class="h1 kinetic" data-title="hero"><span class="kt-m"><span class="kt-mi">Your</span></span> <span class="kt-m"><span class="kt-mi">store</span></span> <span class="kt-m"><span class="kt-mi">runs</span></span> <span class="kt-m"><span class="kt-mi">itself.</span></span> <span class="accent"><span class="kt-m"><span class="kt-mi">You</span></span> <span class="kt-m"><span class="kt-mi">run</span></span> <span class="kt-m"><span class="kt-mi">the</span></span> <span class="kt-m"><span class="kt-mi">business.</span></span></span></h1>
       <div class="hero-row">
         <p class="lead hero-lead" data-c="hero.lead">We build the features your Shopify store is missing. Orders get bigger, busywork disappears, and you can watch it happen below.</p>
@@ -225,13 +226,96 @@
     </div>
     <div class="kt-rev feature-copy">
       <h2 class="h2" data-title="sorting"><span class="kt-m"><span class="kt-mi">Nobody</span></span> <span class="kt-m"><span class="kt-mi d1">opens</span></span> <span class="kt-m"><span class="kt-mi d2">an</span></span> <span class="kt-m"><span class="kt-mi d3">order</span></span> <span class="kt-m"><span class="kt-mi d4">just</span></span> <span class="kt-m"><span class="kt-mi d5">to</span></span> <span class="kt-m"><span class="kt-mi d5">tag</span></span> <span class="kt-m"><span class="kt-mi d5">it.</span></span></h2>
-      <p class="lead feature-lead" data-c="sorting.lead">Wholesale buyers get their prices, preorders get flagged, and every order lands with the right team. Nobody copy-pastes anything.</p>
+      <p class="lead feature-lead" data-c="sorting.lead">Preorders get flagged, rush orders jump the queue, and every order lands with the right team. Nobody copy-pastes anything.</p>
       <div class="status-line"><span class="status-dot"></span><span id="s2">0 orders sorted · 0 by hand</span></div>
     </div>
   </div>
 </section>
 
-<!-- ============ 03 APPS ============ -->
+<!-- ============ 03 STOCK + WAITLIST ============ -->
+<section id="stock" class="wrap section pin" data-reveal>
+  <div class="feature-grid">
+    <div class="kt-rev feature-copy">
+      <h2 class="h2" data-title="stock"><span class="kt-m"><span class="kt-mi">Sold</span></span> <span class="kt-m"><span class="kt-mi d1">out</span></span> <span class="kt-m"><span class="kt-mi d2">shouldn't</span></span> <span class="kt-m"><span class="kt-mi d3">mean</span></span> <span class="kt-m"><span class="kt-mi d4">lost.</span></span></h2>
+      <p class="lead feature-lead" data-c="stock.lead">Your team hears about low stock before it runs out. When something sells out, customers join a waitlist, and the restock email turns them back into orders.</p>
+      <div class="status-line"><span class="status-dot"></span><span id="s4">Stock is selling</span></div>
+    </div>
+    <div class="kt-rev kt-mock">
+      <div class="panel">
+        <div class="panel-bar">
+          <div class="panel-bar-l"><span class="live-tag">LIVE DEMO</span><span class="panel-name">store products · stock</span></div>
+          <div class="panel-bar-r">SE-03</div>
+        </div>
+        <div class="panel-body">
+          <div class="browser">
+            <div class="browser-bar"><span class="dots"><span></span><span></span><span></span></span><div class="url">admin.shopify.com/store/your-store/products</div></div>
+            <div class="admin-bar"><span class="admin-store">Your Store · Admin</span><span class="admin-avatar">YS</span></div>
+            <div class="admin-head"><span class="admin-title">Linen shirt</span><button type="button" id="invAct" class="kt-mbtn admin-btn">Sell one</button></div>
+            <div class="admin-card">
+              <div class="inv-top">
+                <div class="prod-img"><svg width="34" height="34" viewBox="0 0 34 32" aria-hidden="true"><path d="M9 7l5-3h6l5 3 4 5-4 3-2-2v13H11V13l-2 2-4-3z" fill="none" stroke="#303030" stroke-width="1.6" stroke-linejoin="round"></path></svg></div>
+                <div class="inv-info"><span class="inv-name">Linen shirt · Size M</span><span class="inv-price">$48</span></div>
+                <div class="inv-count"><span class="inv-num" id="invStock">7</span><span class="inv-lbl" id="invLbl">in stock</span></div>
+              </div>
+              <div class="inv-track" aria-hidden="true"><span class="inv-fill" id="invFill"></span><span class="inv-low"></span></div>
+              <div class="inv-shop"><span class="inv-shop-k">On your store</span><span class="inv-btn" id="invBtn">Add to cart</span></div>
+            </div>
+            <div class="stat-row">
+              <div class="stat"><div class="stat-label">On the waitlist</div><div class="stat-value" id="invWait">0</div></div>
+              <div class="stat"><div class="stat-label">Sales won back</div><div class="stat-value" id="invRec">$0</div></div>
+            </div>
+            <div class="admin-card">
+              <div class="apps-head"><span>Activity</span></div>
+              <div class="contents" id="invLog"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="fig-cap"><span>Example product: a low-stock alert, a waitlist when it sells out, and orders back the moment stock lands.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 WHOLESALE ============ -->
+<section id="wholesale" class="wrap section band pin" data-reveal>
+  <div class="feature-grid">
+    <div class="kt-rev kt-mock">
+      <div class="panel">
+        <div class="panel-bar">
+          <div class="panel-bar-l"><span class="live-tag">LIVE DEMO</span><span class="panel-name">example store · wholesale</span></div>
+          <div class="panel-bar-r">SE-04</div>
+        </div>
+        <div class="panel-body">
+          <div class="browser browser-store">
+            <div class="browser-bar"><span class="dots"><span></span><span></span><span></span></span><div class="url">your-store.com/wholesale</div></div>
+            <div class="store-head"><span class="store-logo">EXAMPLE STORE</span><span class="chip" id="wsWho">Guest</span></div>
+            <div class="ws-head"><span class="ws-title">Quick order</span><button type="button" id="wsToggle" class="kt-mbtn prod-btn">Log in as wholesale buyer</button></div>
+            <div class="ws-table">
+              <div class="ws-row ws-th"><span>Product</span><span>Price</span><span class="ws-qty">Qty</span><span class="ws-line">Total</span></div>
+              <div class="ws-row" data-ws="0"><span class="ws-prod"><span class="prod-img"><svg width="24" height="24" viewBox="0 0 34 32" aria-hidden="true"><path d="M9 7l5-3h6l5 3 4 5-4 3-2-2v13H11V13l-2 2-4-3z" fill="none" stroke="#303030" stroke-width="1.8" stroke-linejoin="round"></path></svg></span>Classic tee</span><span class="ws-price"><span class="ws-old"></span><span class="ws-new"></span></span><span class="ws-qty">—</span><span class="ws-line">—</span></div>
+              <div class="ws-row" data-ws="1"><span class="ws-prod"><span class="prod-img"><svg width="24" height="24" viewBox="0 0 34 32" aria-hidden="true"><path d="M8 12h18l-2 16H10z" fill="none" stroke="#303030" stroke-width="1.8" stroke-linejoin="round"></path><path d="M13 12c0-5 8-5 8 0" fill="none" stroke="#303030" stroke-width="1.8"></path></svg></span>Canvas tote</span><span class="ws-price"><span class="ws-old"></span><span class="ws-new"></span></span><span class="ws-qty">—</span><span class="ws-line">—</span></div>
+              <div class="ws-row" data-ws="2"><span class="ws-prod"><span class="prod-img"><svg width="24" height="24" viewBox="0 0 34 32" aria-hidden="true"><path d="M6 21c0-8 5-12 11-12s11 4 11 12z" fill="none" stroke="#303030" stroke-width="1.8" stroke-linejoin="round"></path><path d="M17 21h13" stroke="#303030" stroke-width="1.8"></path></svg></span>Logo cap</span><span class="ws-price"><span class="ws-old"></span><span class="ws-new"></span></span><span class="ws-qty">—</span><span class="ws-line">—</span></div>
+            </div>
+            <div class="ws-foot">
+              <div class="ws-note" id="wsNote">Wholesale buyer? Log in to see your prices and order by the case.</div>
+              <div class="gift" id="wsMin" hidden><div class="gift-head"><span id="wsMinMsg">Wholesale minimum</span><span>$500</span></div><div class="gift-track"><div class="gift-fill" id="wsFill"></div></div></div>
+              <div class="cart-total"><span>Order total</span><span id="wsTotal">$0.00</span></div>
+              <div aria-hidden="true" class="checkout ws-cta" id="wsCta">Log in for wholesale prices</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="fig-cap"><span>Example wholesale page. Prices and order sizes are examples, not a quote.</span></p>
+    </div>
+    <div class="kt-rev feature-copy">
+      <h2 class="h2" data-title="wholesale"><span class="kt-m"><span class="kt-mi">Wholesale</span></span> <span class="kt-m"><span class="kt-mi d1">buyers</span></span> <span class="kt-m"><span class="kt-mi d2">shouldn't</span></span> <span class="kt-m"><span class="kt-mi d3">have</span></span> <span class="kt-m"><span class="kt-mi d4">to</span></span> <span class="kt-m"><span class="kt-mi d5">email</span></span> <span class="kt-m"><span class="kt-mi d5">you.</span></span></h2>
+      <p class="lead feature-lead" data-c="wholesale.lead">Approved buyers log in, see their own prices and order by the case. Minimums are checked for them. No price-list PDFs, no back-and-forth. Press the button to see it.</p>
+      <div class="status-line"><span class="status-dot"></span><span id="s5">Shoppers see retail prices</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 APPS ============ -->
 <section id="apps" class="wrap section pin" data-reveal>
   <div class="feature-grid">
     <div class="kt-rev feature-copy">
@@ -243,7 +327,7 @@
       <div class="panel">
         <div class="panel-bar">
           <div class="panel-bar-l"><span class="live-tag">LIVE DEMO</span><span class="panel-name">store apps</span></div>
-          <div class="panel-bar-r">SE-03</div>
+          <div class="panel-bar-r">SE-05</div>
         </div>
         <div class="panel-body">
           <div class="browser">
@@ -306,20 +390,18 @@
   <div class="gears" aria-hidden="true"><svg class="bg-gear g3" data-dir="1" data-off="8" viewBox="0 0 56 56"><use href="#gear-outline"></use></svg></div>
   <div class="kt-rev sec-head">
     <div class="sec-title">
-      <h2 class="h2" data-title="parts"><span class="kt-m"><span class="kt-mi">The</span></span> <span class="kt-m"><span class="kt-mi d1">parts</span></span> <span class="kt-m"><span class="kt-mi d2">list</span></span></h2>
+      <h2 class="h2" data-title="parts"><span class="kt-m"><span class="kt-mi">Built</span></span> <span class="kt-m"><span class="kt-mi d1">around</span></span> <span class="kt-m"><span class="kt-mi d2">your</span></span> <span class="kt-m"><span class="kt-mi d3">business.</span></span></h2>
     </div>
-    <p class="lead parts-lead" data-c="parts.lead">Every part is built for your store. You see the price and timeline before we start.</p>
+    <p class="lead parts-lead" data-c="parts.lead">We build custom Shopify solutions for the problems slowing your business down. Choose a solution or combine multiple parts into one custom build.</p>
   </div>
-  <div class="parts-table" id="partsGrid" role="table" aria-label="Parts catalog">
-    <div class="pt-row pt-head" role="row"><span role="columnheader">Part no.</span><span role="columnheader">Part</span><span role="columnheader">What it does</span><span role="columnheader">Plan</span><span role="columnheader" class="pt-time">Ready in</span></div>
-    <div class="kt-rev kt-part pt-row" role="row"><span class="pt-id" role="cell">PART SE-01</span><span class="pt-name" role="cell"><span class="part-title">Bundle builder</span><span class="pt-cat">More per order</span></span><span class="card-text" role="cell">Customers pick 3 and save 10%, so every order grows.</span><span class="pt-plan is-plus" role="cell">Needs Shopify Plus*</span><span class="pt-time" role="cell">1–2 weeks</span></div>
-    <div class="kt-rev kt-part pt-row" role="row"><span class="pt-id" role="cell">PART SE-02</span><span class="pt-name" role="cell"><span class="part-title">Free gift at a spend threshold</span><span class="pt-cat">More per order</span></span><span class="card-text" role="cell">Bigger baskets without site-wide discounts.</span><span class="pt-plan is-plus" role="cell">Needs Shopify Plus*</span><span class="pt-time" role="cell">3–5 days</span></div>
-    <div class="kt-rev kt-part pt-row tone-cy" role="row"><span class="pt-id" role="cell">PART SE-03</span><span class="pt-name" role="cell"><span class="part-title">Wholesale pricing</span><span class="pt-cat">Less manual work</span></span><span class="card-text" role="cell">Approved buyers see their own prices automatically.</span><span class="pt-plan is-plus" role="cell">Needs Shopify Plus*</span><span class="pt-time" role="cell">1–2 weeks</span></div>
-    <div class="kt-rev kt-part pt-row tone-cy" role="row"><span class="pt-id" role="cell">PART SE-04</span><span class="pt-name" role="cell"><span class="part-title">Preorders</span><span class="pt-cat">Less manual work</span></span><span class="card-text" role="cell">Take orders before stock arrives, no spreadsheets.</span><span class="pt-plan" role="cell">Any plan</span><span class="pt-time" role="cell">1–2 weeks</span></div>
-    <div class="kt-rev kt-part pt-row tone-cy" role="row"><span class="pt-id" role="cell">PART SE-05</span><span class="pt-name" role="cell"><span class="part-title">Automatic order sorting</span><span class="pt-cat">Less manual work</span></span><span class="card-text" role="cell">Orders tag and route themselves to the right team.</span><span class="pt-plan" role="cell">Any plan</span><span class="pt-time" role="cell">3–5 days</span></div>
-    <div class="kt-rev kt-part pt-row" role="row"><span class="pt-id" role="cell">PART SE-06</span><span class="pt-name" role="cell"><span class="part-title">Waitlist and back-in-stock</span><span class="pt-cat">Sales from sell-outs</span></span><span class="card-text" role="cell">Sell-outs turn into sales, not lost customers.</span><span class="pt-plan" role="cell">Any plan</span><span class="pt-time" role="cell">1 week</span></div>
-    <div class="kt-rev kt-part pt-row" role="row"><span class="pt-id" role="cell">PART SE-07</span><span class="pt-name" role="cell"><span class="part-title">App clean-up</span><span class="pt-cat">Lower app bills</span></span><span class="card-text" role="cell">We replace overlapping apps with one build.</span><span class="pt-plan" role="cell">Any plan</span><span class="pt-time" role="cell">Audit in 1 day</span></div>
-    <a href="#contact" class="kt-rev kt-part pt-row pt-ask" role="row"><span class="pt-id" role="cell">PART SE-??</span><span class="pt-name" role="cell"><span class="part-title">Need something else?</span></span><span class="card-text" role="cell">Tell us the job. We'll tell you honestly if it can be done, and what it takes.</span><span role="cell"></span><span class="pt-time" role="cell">Ask in your audit →</span></a>
+  <div class="parts-table" id="partsGrid" role="region" aria-label="Parts catalog">
+    <div class="pt-row pt-head" aria-hidden="true"><span>Part no.</span><span>Package</span><span>What it does</span><span>Plan</span><span class="pt-time">Ready in</span></div>
+    <div class="kt-rev kt-part pt-row"><span class="pt-id">PART SE-01</span><span class="pt-name"><span class="part-title">Revenue Builder</span><span class="pt-cat">5 features included · Custom-built for your store</span></span><span class="card-text">Increase order value with smarter bundles, gifts and offers.</span><span class="pt-plan is-plus">Needs Shopify Plus*</span><span class="pt-time">From 3 days</span></div>
+    <div class="kt-rev kt-part pt-row tone-cy"><span class="pt-id">PART SE-02</span><span class="pt-name"><span class="part-title">Operations Automation</span><span class="pt-cat">5 features included · Custom-built for your store</span></span><span class="card-text">Eliminate repetitive tasks and automate order workflows.</span><span class="pt-plan">Any plan</span><span class="pt-time">From 3 days</span></div>
+    <div class="kt-rev kt-part pt-row"><span class="pt-id">PART SE-03</span><span class="pt-name"><span class="part-title">Inventory &amp; Demand</span><span class="pt-cat">5 features included · Custom-built for your store</span></span><span class="card-text">Keep stock accurate and recover opportunities from sold-out products.</span><span class="pt-plan">Any plan</span><span class="pt-time">From 3 days</span></div>
+    <div class="kt-rev kt-part pt-row tone-cy"><span class="pt-id">PART SE-04</span><span class="pt-name"><span class="part-title">Wholesale &amp; B2B</span><span class="pt-cat">6 features included · Custom-built for your store</span></span><span class="card-text">Give wholesale customers a better way to buy.</span><span class="pt-plan is-plus">Depends on plan*</span><span class="pt-time">From 3 days</span></div>
+    <div class="kt-rev kt-part pt-row"><span class="pt-id">PART SE-05</span><span class="pt-name"><span class="part-title">App Consolidation</span><span class="pt-cat">4 services included · Starts with an audit</span></span><span class="card-text">Replace overlapping subscriptions and simplify your tech stack.</span><span class="pt-plan is-plus">Depends on plan*</span><span class="pt-time">Audit in 1 day</span></div>
+    <a href="#contact" class="kt-rev kt-part pt-row pt-ask"><span class="pt-id">PART SE-??</span><span class="pt-name"><span class="part-title">Need something different?</span></span><span class="card-text">Tell us what's slowing your store down. We'll figure out what needs building.</span><span></span><span class="pt-time">Ask in your audit →</span></a>
   </div>
   <div class="kt-rev footnote" data-c="parts.footnote">* Shopify only lets checkout discounts built for one store run on Shopify Plus. On other plans, the audit shows you which options fit.</div>
 </section>
@@ -345,6 +427,22 @@
   <div class="faq-grid">
     <div class="kt-rev sec-title">
       <h2 class="h2" data-title="faq"><span class="kt-m"><span class="kt-mi">What</span></span> <span class="kt-m"><span class="kt-mi d1">people</span></span> <span class="kt-m"><span class="kt-mi d2">ask</span></span> <span class="kt-m"><span class="kt-mi d3">first</span></span></h2>
+      <p class="lead faq-lead">Straight answers on price, speed and who owns what, before you book anything.</p>
+      <div class="faq-card">
+        <div class="faq-facts">
+          <div class="faq-fact"><span class="faq-num">1 day</span><span class="faq-cap">for your audit</span></div>
+          <div class="faq-fact"><span class="faq-num">3d–2w</span><span class="faq-cap">typical build</span></div>
+          <div class="faq-fact"><span class="faq-num">100%</span><span class="faq-cap">yours to keep</span></div>
+        </div>
+        <div class="faq-gets">
+          <span class="faq-k">What your audit gives you</span>
+          <ul class="faq-ticks">
+            <li>A list of what costs you time and money</li>
+            <li>A fixed price and timeline for each fix</li>
+            <li>No obligation to build with us</li>
+          </ul>
+        </div>
+      </div>
     </div>
     <div class="kt-rev faq-list" id="faqList">
       <details class="kt-faq"><summary>Do I need Shopify Plus?<span class="kt-plus" aria-hidden="true">+</span></summary><p>Not for most builds. Custom checkout discounts and bundles made just for your store need Shopify Plus. On other plans, the audit shows you which options fit.</p></details>
@@ -352,6 +450,7 @@
       <details class="kt-faq"><summary>Who owns the app?<span class="kt-plus" aria-hidden="true">+</span></summary><p>You do. It's built for your store, and the code is yours.</p></details>
       <details class="kt-faq"><summary>What happens after launch?<span class="kt-plus" aria-hidden="true">+</span></summary><p>We keep it running with a monthly care plan: updates, fixes and small changes.</p></details>
       <details class="kt-faq"><summary>How long does it take?<span class="kt-plus" aria-hidden="true">+</span></summary><p>Most builds take 3 days to 2 weeks. You get the exact timeline after the audit.</p></details>
+      <details class="kt-faq"><summary>Do you work with stores in my country?<span class="kt-plus" aria-hidden="true">+</span></summary><p>Yes. We are based in Bangladesh and work with Shopify stores worldwide, all online.</p></details>
     </div>
   </div>
 </section>
@@ -365,8 +464,7 @@
         <h2 class="h2 h2-xl" data-title="contact"><span class="kt-m"><span class="kt-mi">Start</span></span> <span class="kt-m"><span class="kt-mi d1">with</span></span> <span class="kt-m"><span class="kt-mi d2">a</span></span> <span class="accent"><span class="kt-m"><span class="kt-mi d3">1-day</span></span> <span class="kt-m"><span class="kt-mi d4">audit.</span></span></span></h2>
         <p class="lead cta-lead" data-c="contact.lead">Tell us what slows your team down. We'll show you what to fix first, and what it's worth.</p>
         <div class="btn-row">
-          <a class="kt-btn btn btn-lg" href="mailto:hello@shopenginelabs.com" data-cfg-href="mailto"><span data-c="contact.emailLabel">Email</span> <span data-cfg="email">hello@shopenginelabs.com</span><span aria-hidden="true">→</span></a>
-          <a class="kt-btn btn btn-lg btn-ghost" href="https://shopenginelabs.com" data-cfg-href="site"><span data-cfg="site">shopenginelabs.com</span></a>
+          <a class="kt-btn btn btn-lg" href="mailto:hello@shopenginelabs.com?subject=Free%201-day%20audit" data-cfg-href="mailto" data-subject="Free 1-day audit"><span data-c="contact.emailLabel">Book a free audit</span><span aria-hidden="true">→</span></a>
         </div>
       </div>
       <div class="gear gear-120" data-gear="K" aria-hidden="true"><span class="gear-glow"></span><span class="gear-ring"></span><svg class="gear-svg" width="120" height="120" viewBox="0 0 56 56"><use href="#gear-shape"></use></svg></div>
@@ -386,7 +484,7 @@
         <p class="footer-line" data-cfg="footerLine">Custom Shopify apps</p>
       </div>
       <div class="footer-cols">
-        <div class="f-col"><span class="f-k">Contact</span><a href="mailto:hello@shopenginelabs.com" data-cfg-href="mailto"><span data-cfg="email">hello@shopenginelabs.com</span></a><a href="https://shopenginelabs.com" data-cfg-href="site"><span data-cfg="site">shopenginelabs.com</span></a></div>
+        <div class="f-col"><span class="f-k">Contact</span><a href="mailto:hello@shopenginelabs.com" data-cfg-href="mailto"><span data-cfg="email">hello@shopenginelabs.com</span></a></div>
         <div class="f-col"><span class="f-k">Studio</span><span data-cfg="footerNote">Built in Bangladesh · Working worldwide</span></div>
         <div class="f-col"><span class="f-k">On this page</span><a href="#demo">See it work</a><a href="#parts">What we build</a><a href="#steps">How it works</a></div>
       </div>

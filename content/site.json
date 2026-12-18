@@ -30,6 +30,8 @@
   },
   "hero": {
     "eyebrow": "SHOPENGINE LABS · CUSTOM SHOPIFY FEATURES",
+    "noticeTag": "Shopify Plus",
+    "notice": "Shopify Scripts stopped on June 30, 2026. Lost discounts or shipping rules? We rebuild them as Shopify Functions.",
     "titleA": "Your store runs itself.",
     "titleB": "You run the business.",
     "lead": "We build the features your Shopify store is missing. Orders get bigger, busywork disappears, and you can watch it happen below.",
@@ -53,7 +55,19 @@
     "eyebrow": "LESS MANUAL WORK",
     "titleA": "Nobody opens an order just to tag it.",
     "titleB": "",
-    "lead": "Wholesale buyers get their prices, preorders get flagged, and every order lands with the right team. Nobody copy-pastes anything."
+    "lead": "Preorders get flagged, rush orders jump the queue, and every order lands with the right team. Nobody copy-pastes anything."
+  },
+  "stock": {
+    "eyebrow": "SALES FROM SELL-OUTS",
+    "titleA": "Sold out shouldn't mean lost.",
+    "titleB": "",
+    "lead": "Your team hears about low stock before it runs out. When something sells out, customers join a waitlist, and the restock email turns them back into orders."
+  },
+  "wholesale": {
+    "eyebrow": "WHOLESALE AND B2B",
+    "titleA": "Wholesale buyers shouldn't have to email you.",
+    "titleB": "",
+    "lead": "Approved buyers log in, see their own prices and order by the case. Minimums are checked for them. No price-list PDFs, no back-and-forth. Press the button to see it."
   },
   "apps": {
     "eyebrow": "LOWER APP BILLS",
@@ -87,83 +101,226 @@
   },
   "parts": {
     "eyebrow": "PARTS CATALOG",
-    "titleA": "The parts list",
+    "titleA": "Built around your business.",
     "titleB": "",
-    "lead": "Every part is built for your store. You see the price and timeline before we start.",
-    "items": [
+    "lead": "We build custom Shopify solutions for the problems slowing your business down. Choose a solution or combine multiple parts into one custom build.",
+    "packages": [
       {
         "code": "PART SE-01",
-        "category": "More per order",
+        "title": "Revenue Builder",
+        "text": "Increase order value with smarter bundles, gifts and offers.",
+        "meta": "5 features included · Custom-built for your store",
         "color": "accent",
-        "title": "Bundle builder",
-        "text": "Customers pick 3 and save 10%, so every order grows.",
-        "plus": true,
-        "time": "1–2 weeks"
+        "plan": "plus",
+        "time": "From 3 days",
+        "items": [
+          {
+            "title": "Bundle Builder",
+            "text": "Customers build their own bundle and save, so every order grows.",
+            "plan": "plus",
+            "time": "1–2 weeks"
+          },
+          {
+            "title": "Free Gift Automation",
+            "text": "A gift adds itself when the cart reaches your spend target.",
+            "plan": "plus",
+            "time": "3–5 days"
+          },
+          {
+            "title": "Cart Upsells",
+            "text": "The right add-on shows up in the cart, just before checkout.",
+            "plan": "any",
+            "time": "3–5 days"
+          },
+          {
+            "title": "Quantity Discounts",
+            "text": "Buy more, pay less per item. Applied automatically.",
+            "plan": "plus",
+            "time": "3–5 days"
+          },
+          {
+            "title": "Mix & Match Offers",
+            "text": "Pick any few from a collection for one set price.",
+            "plan": "plus",
+            "time": "1–2 weeks"
+          }
+        ]
       },
       {
         "code": "PART SE-02",
-        "category": "More per order",
-        "color": "accent",
-        "title": "Free gift at a spend threshold",
-        "text": "Bigger baskets without site-wide discounts.",
-        "plus": true,
-        "time": "3–5 days"
+        "title": "Operations Automation",
+        "text": "Eliminate repetitive tasks and automate order workflows.",
+        "meta": "5 features included · Custom-built for your store",
+        "color": "accent2",
+        "plan": "any",
+        "time": "From 3 days",
+        "items": [
+          {
+            "title": "Automatic Order Sorting",
+            "text": "Orders tag and route themselves to the right team.",
+            "plan": "any",
+            "time": "3–5 days"
+          },
+          {
+            "title": "Fulfillment Automation",
+            "text": "Ready orders move to fulfillment without manual clicks.",
+            "plan": "any",
+            "time": "1 week"
+          },
+          {
+            "title": "Supplier Notifications",
+            "text": "Suppliers get the orders they need to ship, automatically.",
+            "plan": "any",
+            "time": "3–5 days"
+          },
+          {
+            "title": "Order Workflows",
+            "text": "Your own rules for holds, reviews and special handling.",
+            "plan": "any",
+            "time": "1–2 weeks"
+          },
+          {
+            "title": "Customer Tagging",
+            "text": "Customers are tagged by what and how often they buy.",
+            "plan": "any",
+            "time": "3–5 days"
+          }
+        ]
       },
       {
         "code": "PART SE-03",
-        "category": "Less manual work",
-        "color": "accent2",
-        "title": "Wholesale pricing",
-        "text": "Approved buyers see their own prices automatically.",
-        "plus": true,
-        "time": "1–2 weeks"
+        "title": "Inventory & Demand",
+        "text": "Keep stock accurate and recover opportunities from sold-out products.",
+        "meta": "5 features included · Custom-built for your store",
+        "color": "accent",
+        "plan": "any",
+        "time": "From 3 days",
+        "items": [
+          {
+            "title": "Inventory Synchronization",
+            "text": "Stock counts stay matched across locations and channels.",
+            "plan": "any",
+            "time": "1–2 weeks"
+          },
+          {
+            "title": "Low-Stock Alerts",
+            "text": "Your team hears about low stock before it sells out.",
+            "plan": "any",
+            "time": "3–5 days"
+          },
+          {
+            "title": "Stock Reconciliation",
+            "text": "Find and fix stock counts that don't add up.",
+            "plan": "any",
+            "time": "1 week"
+          },
+          {
+            "title": "Preorders",
+            "text": "Take orders before stock arrives, no spreadsheets.",
+            "plan": "any",
+            "time": "1–2 weeks"
+          },
+          {
+            "title": "Back-in-Stock Waitlist",
+            "text": "Sell-outs turn into sales, not lost customers.",
+            "plan": "any",
+            "time": "1 week"
+          }
+        ]
       },
       {
         "code": "PART SE-04",
-        "category": "Less manual work",
+        "title": "Wholesale & B2B",
+        "text": "Give wholesale customers a better way to buy.",
+        "meta": "6 features included · Custom-built for your store",
         "color": "accent2",
-        "title": "Preorders",
-        "text": "Take orders before stock arrives, no spreadsheets.",
-        "plus": false,
-        "time": "1–2 weeks"
+        "plan": "check",
+        "time": "From 3 days",
+        "items": [
+          {
+            "title": "Wholesale Registration",
+            "text": "Wholesale buyers apply through a form on your store.",
+            "plan": "any",
+            "time": "3–5 days"
+          },
+          {
+            "title": "Buyer Approval",
+            "text": "You approve each buyer before they see wholesale prices.",
+            "plan": "any",
+            "time": "3–5 days"
+          },
+          {
+            "title": "Wholesale Pricing",
+            "text": "Approved buyers see their own prices automatically.",
+            "plan": "check",
+            "time": "1–2 weeks"
+          },
+          {
+            "title": "Bulk Ordering",
+            "text": "Buyers order many products and sizes from one page.",
+            "plan": "any",
+            "time": "1 week"
+          },
+          {
+            "title": "Minimum Order Rules",
+            "text": "Set minimum quantities or order totals for wholesale buyers.",
+            "plan": "check",
+            "time": "3–5 days"
+          },
+          {
+            "title": "Wholesale Reordering",
+            "text": "Buyers repeat a past order in one click.",
+            "plan": "any",
+            "time": "1 week"
+          }
+        ]
       },
       {
         "code": "PART SE-05",
-        "category": "Less manual work",
-        "color": "accent2",
-        "title": "Automatic order sorting",
-        "text": "Orders tag and route themselves to the right team.",
-        "plus": false,
-        "time": "3–5 days"
-      },
-      {
-        "code": "PART SE-06",
-        "category": "Sales from sell-outs",
+        "title": "App Consolidation",
+        "text": "Replace overlapping subscriptions and simplify your tech stack.",
+        "meta": "4 services included · Starts with an audit",
         "color": "accent",
-        "title": "Waitlist and back-in-stock",
-        "text": "Sell-outs turn into sales, not lost customers.",
-        "plus": false,
-        "time": "1 week"
-      },
-      {
-        "code": "PART SE-07",
-        "category": "Lower app bills",
-        "color": "accent",
-        "title": "App clean-up",
-        "text": "We replace overlapping apps with one build.",
-        "plus": false,
-        "time": "Audit in 1 day"
+        "plan": "check",
+        "time": "Audit in 1 day",
+        "items": [
+          {
+            "title": "App Audit",
+            "text": "We list every app and leftover script you pay for, and show what overlaps.",
+            "plan": "any",
+            "time": "1 day"
+          },
+          {
+            "title": "Custom App Replacement",
+            "text": "One build replaces several overlapping apps.",
+            "plan": "check",
+            "time": "After audit"
+          },
+          {
+            "title": "Scripts to Functions",
+            "text": "Shopify Scripts stopped on June 30, 2026. We rebuild your discount, shipping and payment rules as Shopify Functions.",
+            "plan": "plus",
+            "time": "1–2 weeks"
+          },
+          {
+            "title": "App Integration Repair",
+            "text": "Apps that don't talk to each other get connected and fixed.",
+            "plan": "any",
+            "time": "After audit"
+          }
+        ]
       }
     ],
     "readyLabel": "Ready in",
     "plusLabel": "Needs Shopify Plus*",
+    "checkLabel": "Depends on plan*",
     "ask": {
       "code": "PART SE-??",
-      "title": "Need something else?",
-      "text": "Tell us the job. We'll tell you honestly if it can be done, and what it takes.",
+      "title": "Need something different?",
+      "text": "Tell us what's slowing your store down. We'll figure out what needs building.",
       "cta": "Ask in your audit →"
     },
-    "footnote": "* Shopify only lets checkout discounts built for one store run on Shopify Plus. On other plans, the audit shows you which options fit."
+    "footnote": "* Custom apps that use Shopify Functions, which power checkout discounts, bundles and checkout rules, only run on Shopify Plus. Some wholesale pricing and order rules can use Shopify's built-in B2B tools on Basic, Grow and Advanced plans, with limits. Your audit confirms what fits your plan."
   },
   "steps": {
     "eyebrow": "ASSEMBLY LINE",
@@ -212,6 +369,10 @@
       {
         "q": "How long does it take?",
         "a": "Most builds take 3 days to 2 weeks. You get the exact timeline after the audit."
+      },
+      {
+        "q": "Do you work with stores in my country?",
+        "a": "Yes. We are based in Bangladesh and work with Shopify stores worldwide, all online."
       }
     ]
   },
@@ -220,6 +381,6 @@
     "titleA": "Start with a",
     "titleB": "1-day audit.",
     "lead": "Tell us what slows your team down. We'll show you what to fix first, and what it's worth.",
-    "emailLabel": "Email"
+    "emailLabel": "Book a free audit"
   }
 }
