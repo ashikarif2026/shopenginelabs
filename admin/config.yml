@@ -94,6 +94,8 @@ collections:
             collapsed: true
             fields:
               - { label: Small label above headline, name: eyebrow, widget: string }
+              - { label: Notice pill tag, name: noticeTag, widget: string, required: false, hint: "e.g. Shopify Plus" }
+              - { label: Notice pill text (leave empty to keep the built-in text), name: notice, widget: string, required: false }
               - { label: Headline (first part), name: titleA, widget: string }
               - { label: Headline (second part, optional; coloured only in the hero and final call), name: titleB, widget: string, required: false }
               - { label: Intro paragraph, name: lead, widget: text }
@@ -124,7 +126,25 @@ collections:
               - { label: Heading (first part), name: titleA, widget: string }
               - { label: Heading (second part, optional; coloured only in the hero and final call), name: titleB, widget: string, required: false }
               - { label: Paragraph, name: lead, widget: text }
-          - label: "03 · Fewer apps"
+          - label: "03 · Stock and waitlist"
+            name: stock
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Small label, name: eyebrow, widget: string }
+              - { label: Heading (first part), name: titleA, widget: string }
+              - { label: Heading (second part, optional; coloured only in the hero and final call), name: titleB, widget: string, required: false }
+              - { label: Paragraph, name: lead, widget: text }
+          - label: "04 · Wholesale"
+            name: wholesale
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Small label, name: eyebrow, widget: string }
+              - { label: Heading (first part), name: titleA, widget: string }
+              - { label: Heading (second part, optional; coloured only in the hero and final call), name: titleB, widget: string, required: false }
+              - { label: Paragraph, name: lead, widget: text }
+          - label: "05 · Fewer apps"
             name: apps
             widget: object
             collapsed: true
@@ -163,24 +183,43 @@ collections:
               - { label: Heading (first part), name: titleA, widget: string }
               - { label: Heading (second part, optional; coloured only in the hero and final call), name: titleB, widget: string, required: false }
               - { label: Paragraph, name: lead, widget: text }
-              - label: Parts
-                name: items
+              - label: Packages
+                name: packages
                 widget: list
                 summary: "{{fields.code}} · {{fields.title}}"
+                hint: "One row each. The down arrow opens the parts listed inside."
                 fields:
                   - { label: Code, name: code, widget: string, hint: "e.g. PART SE-01" }
-                  - { label: Category, name: category, widget: string }
+                  - { label: Title, name: title, widget: string }
+                  - { label: Text, name: text, widget: text }
+                  - { label: Small line, name: meta, widget: string, hint: "e.g. 5 features included · Custom-built for your store" }
                   - label: Color
                     name: color
                     widget: select
                     default: accent
                     options: [{ label: Accent, value: accent }, { label: Accent 2, value: accent2 }]
-                  - { label: Title, name: title, widget: string }
-                  - { label: Text, name: text, widget: text }
-                  - { label: Show "Needs Shopify Plus" tag, name: plus, widget: boolean, default: false }
-                  - { label: Ready in, name: time, widget: string, hint: "e.g. 1–2 weeks" }
+                  - label: Shopify plan
+                    name: plan
+                    widget: select
+                    default: any
+                    options: [{ label: Any plan, value: any }, { label: Needs Shopify Plus, value: plus }, { label: Depends on plan, value: check }]
+                  - { label: Ready in, name: time, widget: string, hint: "e.g. From 3 days" }
+                  - label: Features inside
+                    name: items
+                    widget: list
+                    summary: "{{fields.title}}"
+                    fields:
+                      - { label: Title, name: title, widget: string }
+                      - { label: Text, name: text, widget: text }
+                      - label: Shopify plan
+                        name: plan
+                        widget: select
+                        default: any
+                        options: [{ label: Any plan, value: any }, { label: Needs Shopify Plus, value: plus }, { label: Depends on plan, value: check }]
+                      - { label: Ready in, name: time, widget: string, hint: "e.g. 1–2 weeks" }
               - { label: '"Ready in" label', name: readyLabel, widget: string }
               - { label: Shopify Plus tag text, name: plusLabel, widget: string }
+              - { label: '"Depends on plan" tag text', name: checkLabel, widget: string }
               - label: Last card (ask us)
                 name: ask
                 widget: object

@@ -43,7 +43,7 @@ const CONFIG = {
 
   function ease(x) { const c = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - c, 3); }
   function hexRgb(h) { const m = /^#?([0-9a-f]{6})$/i.exec(String(h || '').trim()); if (!m) return null; const n = parseInt(m[1], 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
-  function tones(t) { const c = { ac: ['#8A3B00', '#FFE2CC'], cy: ['#00527C', '#E0F0FF'], mu: ['#4A4A4A', '#EBEBEB'] }; return c[t] || c.mu; }
+  function tones(t) { const c = { ac: ['#8A3B00', '#FFE2CC'], cy: ['#00527C', '#E0F0FF'], mu: ['#4A4A4A', '#EBEBEB'], ok: ['#0C5132', '#CDFEE1'], warn: ['#4F4700', '#FFEB78'] }; return c[t] || c.mu; }
 
   // Clone a <template> row and index its [data-f] fields.
   function fromTpl(id) {
@@ -130,7 +130,7 @@ const CONFIG = {
     const vals = { brand: b.name, suf: b.suffix, footerLine: b.footerLine, footerNote: b.footerNote, email: b.email, site: b.website };
     $$('[data-cfg]').forEach((el) => { el.textContent = vals[el.getAttribute('data-cfg')]; });
     $$('[data-cfg-label]').forEach((el) => { el.setAttribute('aria-label', b.name + ' logo'); });
-    $$('[data-cfg-href="mailto"]').forEach((el) => { el.href = 'mailto:' + String(b.email).replace(/[\[\]]/g, ''); });
+    $$('[data-cfg-href="mailto"]').forEach((el) => { el.href = 'mailto:' + String(b.email).replace(/[\[\]]/g, '') + (el.dataset.subject ? '?subject=' + encodeURIComponent(el.dataset.subject) : ''); });
     $$('[data-cfg-href="site"]').forEach((el) => { el.href = 'https://' + String(b.website).replace(/^https?:\/\//, ''); });
     if (str(b.logo)) {
       // Swap the hex mark (header + footer) for the uploaded logo, and use it as the favicon.
@@ -195,33 +195,56 @@ const CONFIG = {
       });
     }
 
-    if (Array.isArray(parts.items)) {
-      // Catalog table: one row per part.
+    // Older content has a flat `items` list; newer content has packages that each hold several parts.
+    const packs = Array.isArray(parts.packages) ? parts.packages : (Array.isArray(parts.items) ? parts.items : null);
+    if (packs) {
+      // Catalog table: one row per package; the down arrow opens the parts inside it.
       const grid = $('partsGrid');
       const ready = str(parts.readyLabel) ? parts.readyLabel : 'Ready in';
       const plus = str(parts.plusLabel) ? parts.plusLabel : 'Needs Shopify Plus*';
-      const cell = (tag, cls, text, role) => { const e = mk(tag, cls, text); e.setAttribute('role', role || 'cell'); return e; };
-      const name = (title, cat) => { const n = cell('span', 'pt-name'); n.appendChild(mk('span', 'part-title', title || '')); if (str(cat)) n.appendChild(mk('span', 'pt-cat', cat)); return n; };
+      const check = str(parts.checkLabel) ? parts.checkLabel : 'Depends on plan*';
+      const planOf = (p) => p.plan || (p.plus ? 'plus' : 'any');
+      const planLabel = (p) => { const k = planOf(p); return k === 'plus' ? plus : k === 'check' ? check : 'Any plan'; };
+      const name = (title, cat) => { const n = mk('span', 'pt-name'); n.appendChild(mk('span', 'part-title', title || '')); if (str(cat)) n.appendChild(mk('span', 'pt-cat', cat)); return n; };
       grid.textContent = '';
       const head = mk('div', 'pt-row pt-head');
-      head.setAttribute('role', 'row');
-      head.append(cell('span', null, 'Part no.', 'columnheader'), cell('span', null, 'Part', 'columnheader'),
-        cell('span', null, 'What it does', 'columnheader'), cell('span', null, 'Plan', 'columnheader'), cell('span', 'pt-time', ready, 'columnheader'));
+      head.setAttribute('aria-hidden', 'true');
+      head.append(mk('span', null, 'Part no.'), mk('span', null, 'Package'), mk('span', null, 'What it does'), mk('span', null, 'Plan'), mk('span', 'pt-time', ready));
       grid.appendChild(head);
-      parts.items.forEach((p, i) => {
-        const d = stagger(mk('div', 'kt-rev kt-part pt-row' + (p.color === 'accent2' ? ' tone-cy' : '')), i, 25);
-        d.setAttribute('role', 'row');
-        d.append(cell('span', 'pt-id', p.code || ''), name(p.title, p.category), cell('span', 'card-text', p.text || ''),
-          cell('span', 'pt-plan' + (p.plus ? ' is-plus' : ''), p.plus ? plus : 'Any plan'), cell('span', 'pt-time', p.time || ''));
-        grid.appendChild(d);
+      packs.forEach((p, i) => {
+        const subs = Array.isArray(p.items) ? p.items : [];
+        const tone = p.color === 'accent2' ? ' tone-cy' : '';
+        const plan = mk('span', 'pt-plan' + (planOf(p) !== 'any' ? ' is-plus' : ''), planLabel(p));
+        const time = mk('span', 'pt-time', p.time || '');
+        if (!subs.length) { // a plain part with nothing inside
+          const d = stagger(mk('div', 'kt-rev kt-part pt-row' + tone), i, 40);
+          d.append(mk('span', 'pt-id', p.code || ''), name(p.title, p.category || p.meta), mk('span', 'card-text', p.text || ''), plan, time);
+          grid.appendChild(d);
+          return;
+        }
+        const det = stagger(mk('details', 'kt-rev kt-part pt-pack' + tone), i, 40);
+        const sum = mk('summary', 'pt-row');
+        const arrow = mk('span', 'pt-arrow');
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.innerHTML = '<svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        time.appendChild(arrow);
+        sum.append(mk('span', 'pt-id', p.code || ''), name(p.title, p.meta), mk('span', 'card-text', p.text || ''), plan, time);
+        const list = mk('ul', 'pt-subs');
+        subs.forEach((sb) => {
+          const li = mk('li', 'pt-sub');
+          li.append(mk('span', 'pt-sub-title', sb.title || ''), mk('span', 'card-text', sb.text || ''),
+            mk('span', 'pt-cat', [planLabel(sb), sb.time].filter(str).join(' · ')));
+          list.appendChild(li);
+        });
+        det.append(sum, list);
+        grid.appendChild(det);
       });
       const ask = parts.ask;
       if (ask && (str(ask.title) || str(ask.text))) {
-        const a = stagger(mk('a', 'kt-rev kt-part pt-row pt-ask'), parts.items.length, 25);
+        const a = stagger(mk('a', 'kt-rev kt-part pt-row pt-ask'), packs.length, 40);
         a.href = '#contact';
-        a.setAttribute('role', 'row');
-        a.append(cell('span', 'pt-id', ask.code || ''), name(ask.title), cell('span', 'card-text', ask.text || ''),
-          cell('span', null, ''), cell('span', 'pt-time', ask.cta || ''));
+        a.append(mk('span', 'pt-id', ask.code || ''), name(ask.title), mk('span', 'card-text', ask.text || ''),
+          mk('span', null, ''), mk('span', 'pt-time', ask.cta || ''));
         grid.appendChild(a);
       }
     }
@@ -275,7 +298,7 @@ const CONFIG = {
 
   const st = { now: 0, feed: [], orders: [], cart: [], appsT: -1, appsMode: 0 };
   let fid = 1040, oid = 2050, kIdx = 0, last = 0, kT, userT;
-  const touch = { c: -99, a: -99 };
+  const touch = { c: -99, a: -99, i: -99, w: -99 };
   const GEARS = ['H', 'C', 'O', 'A', 'K'];
   const ang = { H: 0, C: 0, O: 0, A: 0, K: 0 };
   const bursts = { H: [], C: [], O: [], A: [], K: [] };
@@ -296,6 +319,59 @@ const CONFIG = {
   ];
   const WHO = ['Wholesale buyer', 'Returning customer', 'New customer', 'VIP customer'];
   const PRODS = [['Classic tee', 24], ['Canvas tote', 18], ['Logo cap', 22]];
+
+  // Stock + waitlist demo: sells down, warns, sells out, fills a waitlist,
+  // restocks, emails the waitlist and turns it back into orders.
+  const INV = { start: 7, low: 3, restock: 24, price: 48, waitMax: 6 };
+  const WAITERS = ['Maya', 'Jordan', 'Priya', 'Sam', 'Lena', 'Omar'];
+  const inv = { stock: INV.start, wait: 0, rec: 0, phase: 'sell', t: 0, log: [] };
+  let invN = 1, invOid = 3120;
+  function invLog(chip, tone, text) { inv.log = inv.log.concat([{ id: invN++, t0: nowS(), chip, tone, text }]).slice(-4); }
+  function invSell() {
+    inv.stock--; inv.t = nowS();
+    invLog('SOLD', 'mu', 'Order #' + invOid++ + ' · 1 × Linen shirt');
+    if (inv.stock === INV.low) invLog('LOW STOCK', 'warn', 'Only ' + INV.low + ' left · your team was alerted');
+    if (inv.stock === 0) { invLog('SOLD OUT', 'ac', 'Sold out · waitlist switched on'); inv.phase = 'wait'; }
+  }
+  function invRestock() {
+    inv.stock += INV.restock; inv.phase = 'notify'; inv.t = nowS();
+    invLog('RESTOCK', 'mu', INV.restock + ' units back in stock');
+  }
+  function invReset() { Object.assign(inv, { stock: INV.start, wait: 0, rec: 0, phase: 'sell', t: nowS() }); }
+  function invStep(now) {
+    const d = now - inv.t, idle = now - touch.i > 9;
+    if (inv.phase === 'sell' && d > 0.9) invSell();
+    else if (inv.phase === 'wait') {
+      if (inv.wait < INV.waitMax && d > 0.75) { inv.t = now; invLog('WAITLIST', 'cy', WAITERS[inv.wait++] + ' joined the waitlist'); }
+      else if (inv.wait >= INV.waitMax && d > 1.4 && idle) invRestock();
+    } else if (inv.phase === 'notify' && d > 0.9) {
+      inv.phase = 'recover'; inv.t = now;
+      invLog('EMAIL', 'cy', 'Back-in-stock email sent to ' + inv.wait + (inv.wait === 1 ? ' person' : ' people'));
+    } else if (inv.phase === 'recover' && d > 0.6) {
+      inv.t = now;
+      if (inv.wait > 0) { inv.wait--; inv.stock--; inv.rec += INV.price; invLog('WON BACK', 'ok', 'Waitlist order #' + invOid++ + ' · $' + INV.price); }
+      else inv.phase = 'hold';
+    } else if (inv.phase === 'hold' && d > 3.5 && idle) invReset();
+  }
+
+  // Wholesale demo: a guest sees retail prices; a logged-in buyer sees their
+  // own prices and the quick-order form fills by the case until the minimum is met.
+  const WS = { off: 0.4, min: 500, pack: 12, fill: [0, 1, 2, 0, 1, 2, 0], lead: 0.9, every: 0.45 };
+  const ws = { mode: 0, t: -9 };
+  const wsPrice = (k) => Math.round(PRODS[k][1] * (1 - WS.off) * 100) / 100;
+  function wsQty(now) {
+    const q = [0, 0, 0];
+    if (!ws.mode) return q;
+    const n = Math.max(0, Math.min(WS.fill.length, Math.floor((now - ws.t - WS.lead) / WS.every) + 1));
+    WS.fill.slice(0, n).forEach((k) => { q[k] += WS.pack; });
+    return q;
+  }
+  function wsStep(now) {
+    if (now - touch.w <= 9) return;
+    const d = now - ws.t, full = WS.lead + WS.fill.length * WS.every;
+    if (!ws.mode && d > 3) { ws.mode = 1; ws.t = now; }
+    else if (ws.mode && d > full + 3.5) { ws.mode = 0; ws.t = now; }
+  }
 
   function burst(k) {
     if (reduce) return;
@@ -352,6 +428,9 @@ const CONFIG = {
       if (st.appsMode) pend.push({ k: 'A', at: now + 0.7 });
     }
 
+    invStep(now);
+    wsStep(now);
+
     // Contact gear sparks every 3.2s.
     if (!kT || now - kT > 3.2) { kT = now; burst('K'); }
 
@@ -388,13 +467,16 @@ const CONFIG = {
     ['engine', 'bootTxt', 'kpi1', 'kpi2', 'kpi3', 'handled', 'k1sub', 'k2sub', 'saved', 'activity', 'feed', 'testOrder',
       'cartCount', 'cartRows', 'cartEmpty', 'bundleRow', 'bundleOff', 'giftMsg', 'giftFill', 'giftRow', 'total', 'resetCart', 's1',
       'simOrder', 'routed', 'orders', 's2',
-      'toggleApps', 'appCount', 'appsBefore', 'appsAfter', 's3'
+      'toggleApps', 'appCount', 'appsBefore', 'appsAfter', 's3',
+      'invAct', 'invStock', 'invLbl', 'invFill', 'invBtn', 'invWait', 'invRec', 'invLog', 's4',
+      'wsWho', 'wsToggle', 'wsNote', 'wsMin', 'wsMinMsg', 'wsFill', 'wsTotal', 'wsCta', 's5'
     ].forEach((id) => { E[id] = $(id); });
     E.k1Label = E.kpi1.querySelector('.kpi-sub');
     E.k2Label = E.kpi2.querySelector('.kpi-sub');
     E.prods = $$('[data-prod]').map((row) => ({ row, btn: row.querySelector('button') }));
     E.tiles = $$('.app-tile', E.appsBefore);
     E.feats = $$('.feat', E.appsAfter);
+    E.wsRows = $$('[data-ws]').map((row) => ({ row, old: row.querySelector('.ws-old'), price: row.querySelector('.ws-new'), qty: row.querySelector('.ws-qty'), line: row.querySelector('.ws-line') }));
     E.gears = {};
     $$('[data-gear]').forEach((g) => {
       E.gears[g.getAttribute('data-gear')] = { root: g, svg: g.querySelector('.gear-svg'), glow: g.querySelector('.gear-glow'), sparks: [] };
@@ -513,6 +595,60 @@ const CONFIG = {
     setText(E.toggleApps, merging ? 'Show before' : 'Replace with one build');
     setText(E.s3, after ? '1 app · one bill' : '6 separate apps today');
 
+    /* Stock + waitlist */
+    const sk = inv.stock, out = sk === 0, low = !out && sk <= INV.low;
+    setText(E.invStock, sk);
+    setStyle(E.invStock, 'color', out || low ? '#B42318' : '#303030');
+    setText(E.invLbl, out ? 'sold out' : 'in stock');
+    setStyle(E.invFill, 'width', Math.min(100, sk / INV.restock * 100).toFixed(1) + '%');
+    setStyle(E.invFill, 'background', low ? '#E3693B' : '#29845A');
+    setText(E.invBtn, out ? 'Notify me when it\'s back' : low ? 'Only ' + sk + ' left · Add to cart' : 'Add to cart');
+    setStyle(E.invBtn, 'color', out ? '#121212' : '#FFF');
+    setStyle(E.invBtn, 'background', out ? '#FFF' : '#121212');
+    setText(E.invWait, inv.wait);
+    setText(E.invRec, '$' + inv.rec);
+    const busy = inv.phase === 'notify' || inv.phase === 'recover';
+    setText(E.invAct, inv.phase === 'sell' ? 'Sell one' : inv.phase === 'wait' ? 'Restock now' : busy ? 'Restocking…' : 'Run it again');
+    E.invAct.disabled = busy;
+    setStyle(E.invAct, 'opacity', busy ? '0.55' : '1');
+    setText(E.s4, inv.rec ? '$' + inv.rec + ' won back from the waitlist' : out ? inv.wait + ' customers waiting, not lost' : low ? 'Low stock · team alerted' : 'Stock is selling');
+    reconcile(E.invLog, inv.log.slice().reverse(), (r) => r.id, () => fromTpl('tpl-feed'), (el, r) => {
+      const e = ease((now - r.t0) / 0.45), tn = tones(r.tone), f = el._f;
+      setText(f.chip, r.chip); setStyle(f.chip, 'color', tn[0]); setStyle(f.chip, 'background', tn[1]);
+      setText(f.text, r.text);
+      setText(f.ago, ago(r.t0));
+      setStyle(el, 'opacity', (0.15 + 0.85 * e).toFixed(2));
+      setStyle(el, 'transform', 'translateX(' + ((1 - e) * -14).toFixed(1) + 'px)');
+    });
+
+    /* Wholesale */
+    const wq = wsQty(now), wm = ws.mode === 1, flash = wm && now - ws.t < 0.8;
+    let wTotal = 0;
+    E.wsRows.forEach((r, k) => {
+      const p = wm ? wsPrice(k) : PRODS[k][1], q = wq[k];
+      wTotal += p * q;
+      setText(r.old, wm ? '$' + PRODS[k][1].toFixed(2) : '');
+      show(r.old, wm);
+      setText(r.price, '$' + p.toFixed(2));
+      setStyle(r.price, 'color', wm ? '#0C5132' : '#121212');
+      setStyle(r.row, 'background', flash ? '#F1FFF6' : 'transparent');
+      setText(r.qty, wm ? String(q) : '—');
+      setText(r.line, wm && q ? '$' + (p * q).toFixed(2) : '—');
+    });
+    const met = wTotal >= WS.min;
+    setText(E.wsWho, wm ? 'Acme Boutique · Wholesale' : 'Guest');
+    setStyle(E.wsWho, 'color', wm ? '#0C5132' : '#4A4A4A');
+    setStyle(E.wsWho, 'background', wm ? '#CDFEE1' : '#EBEBEB');
+    setText(E.wsToggle, wm ? 'Log out' : 'Log in as wholesale buyer');
+    show(E.wsNote, !wm);
+    show(E.wsMin, wm);
+    setText(E.wsMinMsg, met ? 'Minimum met' : 'Wholesale minimum');
+    setStyle(E.wsFill, 'width', Math.min(100, wTotal / WS.min * 100).toFixed(1) + '%');
+    setText(E.wsTotal, '$' + wTotal.toFixed(2));
+    setText(E.wsCta, !wm ? 'Log in for wholesale prices' : met ? 'Place wholesale order' : 'Add $' + (WS.min - wTotal).toFixed(2) + ' more to order');
+    setStyle(E.wsCta, 'background', wm && !met ? '#8A8A8A' : '#121212');
+    setText(E.s5, !wm ? 'Shoppers see retail prices' : met ? 'Minimum met · ordered by the case' : 'Wholesale prices on · filling the order');
+
     /* Gears + spark bursts */
     GEARS.forEach((k) => {
       const g = E.gears[k];
@@ -557,6 +693,21 @@ const CONFIG = {
     });
     E.resetCart.addEventListener('click', () => { touch.c = nowS(); st.cart = []; render(); });
     E.simOrder.addEventListener('click', () => { addOrder(undefined, true); st.now = nowS(); render(); });
+    E.invAct.addEventListener('click', () => {
+      touch.i = nowS();
+      if (inv.phase === 'sell') invSell();
+      else if (inv.phase === 'wait') invRestock();
+      else if (inv.phase === 'hold') invReset();
+      st.now = nowS();
+      render();
+    });
+    E.wsToggle.addEventListener('click', () => {
+      touch.w = nowS();
+      ws.mode = ws.mode ? 0 : 1;
+      ws.t = nowS();
+      st.now = nowS();
+      render();
+    });
     E.toggleApps.addEventListener('click', () => {
       touch.a = nowS();
       const m = st.appsMode ? 0 : 1;
@@ -833,6 +984,7 @@ const CONFIG = {
     bindEvents();
     const base = reduce ? 15 : 1.6;
     for (let i = 0; i < 4; i++) { addFeed(base - 2.4 + i * 0.6, false, true); addOrder(-3 + i * 0.7, false, true); }
+    invReset();
     st.now = nowS(); // ~0 normally; ~20s under reduced motion so the final state shows at once
     render();
     setInterval(tick, reduce ? 1000 : 60);
